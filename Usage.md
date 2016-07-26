@@ -1,0 +1,1 @@
+Provide information about the general usage of the plugin
