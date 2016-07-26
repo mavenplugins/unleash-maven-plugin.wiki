@@ -48,10 +48,10 @@ Required Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| [[allowLocalReleaseArtifacts|allowLocalReleaseArtifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
-| [[commitBeforeTagging|commitBeforeTagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
-| [[mavenHome|mavenHome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
-| [[tagNamePattern|tagNamePattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
+| [[allowLocalReleaseArtifacts|unleash:perform#allowLocalReleaseArtifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
+| [[commitBeforeTagging|unleash:perform#commitBeforeTagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
+| [[mavenHome|unleash:perform#mavenHome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
+| [[tagNamePattern|unleash:perform#tagNamePattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
 
 
 ### allowLocalReleaseArtifacts
