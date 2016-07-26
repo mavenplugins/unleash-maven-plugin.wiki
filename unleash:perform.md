@@ -119,4 +119,115 @@ Optional Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| developmentVersion | `String` | `-` | The global version to assign for the next development iteration. If this parameter is set and the release is performed on a multi-module project this development version will be assigned to all modules of the project.<br>**User Property:** unleash.developmentVersion<br>**Since:** `1.0.0` |
+| [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
+| [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
+| [[releaseArgs|unleash:perform#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
+| [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
+| [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | | A prefix for SCM commit messages. |
+| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access. |
+| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access. |
+
+### developmentVersion
+The global version assigned for the preparation of the next development cycle.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.developmentVersion`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("developmentVersion")
+private String developmentVersion;
+```
+
+### profiles
+The profiles that shall be activated during release build.
+
+**Type:** `java.util.List<java.lang.String>`  
+**Default Value:**   
+**User Property:** `unleash.profiles`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("profiles")
+private List<String> profiles;
+```
+
+### releaseArgs
+Additional arguments to be passed to the release build.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.releaseArgs`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseArgs")
+private String releaseArgs;
+```
+
+### releaseVersion
+The global release version for all modules.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.releaseVersion`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseVersion")
+private String releaseVersion;
+```
+
+### scmMessagePrefix
+A prefix for SCM commit messages.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmMessagePrefix`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmMessagePrefix")
+private String scmMessagePrefix;
+```
+
+### scmPassword
+The password for modifying SCM access.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmPassword`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmPassword")
+private String scmPassword;
+```
+
+### scmUsername
+The username for modifying SCM access.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmUsername`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmUsername")
+private String scmUsername;
+```
