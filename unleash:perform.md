@@ -46,6 +46,20 @@ deployArtifacts
 
 Parameters
 ----------
-| Name | Type | Required | Default Value | User Property | Since | Description |
-|------|:----:|:--------:|:-------------:|:-------------:|:-----:|-------------|
-| developmentVersion | `String` | `false` | `-` | `unleash.developmentVersion` | `1.0.0` | The global version to assign for the next development iteration. If this parameter is set and the release is performed on a multi-module project this development version will be assigned to all modules of the project. |
+
+### Required Parameters
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Name</th>
+    <th>Name</th>
+    <th>Name</th>
+    <th>Name</th>
+  </tr>
+</table>
+
+### Optional Parameters
+
+| Name | Type | Default Value | User Property | Since | Description |
+|------|:----:|:-------------:|:-------------:|:-----:|-------------|
+| developmentVersion | `String` | `-` | `unleash.developmentVersion` | `1.0.0` | The global version to assign for the next development iteration. If this parameter is set and the release is performed on a multi-module project this development version will be assigned to all modules of the project. |
