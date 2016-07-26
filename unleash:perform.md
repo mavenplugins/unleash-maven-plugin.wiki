@@ -1,6 +1,6 @@
 Full Name
 ---------
-com.itemis.maven.plugins:unleash-maven-plugin:1.0.0:perform
+`com.itemis.maven.plugins:unleash-maven-plugin:1.0.0:perform`
 
 
 Description
@@ -15,7 +15,6 @@ Attributes
 * Requires to be executed in online mode.
 * Is able to work in batch mode.
 * Available since version: `1.0.0`
-
 
 
 Default Workflow
@@ -52,7 +51,6 @@ Required Parameters
 | [[commitBeforeTagging|unleash:perform#commitbeforetagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
 | [[mavenHome|unleash:perform#mavenhome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
 | [[tagNamePattern|unleash:perform#tagnamepattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
-
 
 ### allowLocalReleaseArtifacts
 Whether the expected release artifacts are allowed in the local repository or not.
