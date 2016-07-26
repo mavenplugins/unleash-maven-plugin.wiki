@@ -121,7 +121,7 @@ Optional Parameters
 | [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
 | [[releaseArgs|unleash:perform#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
-| [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | | A prefix for SCM commit messages. |
+| [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access. |
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access. |
 
@@ -189,7 +189,7 @@ private String releaseVersion;
 A prefix for SCM commit messages.
 
 **Type:** `java.lang.String`  
-**Default Value:**   
+**Default Value:** `[unleash-maven-plugin]` (since 1.0.2)  
 **User Property:** `unleash.scmMessagePrefix`  
 **Valid Since:** `1.0.0`  
 **Valid Until:**   
