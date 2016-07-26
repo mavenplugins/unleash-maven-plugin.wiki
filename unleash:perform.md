@@ -44,22 +44,79 @@ deployArtifacts
 ```
 
 
-Parameters
-----------
+Required Parameters
+-------------------
+| Name | Type | Default Value | Description |
+|------|:----:|:-------------:|-------------|
+| [[allowLocalReleaseArtifacts|allowLocalReleaseArtifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
+| [[commitBeforeTagging|commitBeforeTagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
+| [[mavenHome|mavenHome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
+| [[tagNamePattern|tagNamePattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
 
-### Required Parameters
-<table>
-  <tr>
-    <th>Name</th>
-    <th>Name</th>
-    <th>Name</th>
-    <th>Name</th>
-    <th>Name</th>
-  </tr>
-</table>
 
-### Optional Parameters
+### allowLocalReleaseArtifacts
+Whether the expected release artifacts are allowed in the local repository or not.
 
-| Name | Type | Default Value | User Property | Since | Description |
-|------|:----:|:-------------:|:-------------:|:-----:|-------------|
-| developmentVersion | `String` | `-` | `unleash.developmentVersion` | `1.0.0` | The global version to assign for the next development iteration. If this parameter is set and the release is performed on a multi-module project this development version will be assigned to all modules of the project. |
+**Type:** `boolean`  
+**Default Value:** `true`  
+**User Property:** `unleash.allowLocalReleaseArtifacts`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("allowLocalReleaseArtifacts")
+private boolean allowLocalReleaseArtifacts;
+```
+
+### commitBeforeTagging
+Whether to commit before creating the SCM tag or tag from the local working copy.
+
+**Type:** `boolean`  
+**Default Value:** `false`  
+**User Property:** `unleash.commitBeforeTagging`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("commitBeforeTagging")
+private boolean commitBeforeTagging;
+```
+
+### mavenHome
+The installation directory of the Maven instance to use for building the release.
+
+**Type:** `java.lang.String`  
+**Default Value:** `@{project.version}`  
+**User Property:** `unleash.tagNamePattern`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("tagNamePattern")
+private String tagNamePattern;
+```
+
+### tagNamePattern
+The pattern for generating the name of the SCM tag.
+
+**Type:** `java.lang.String`  
+**Default Value:** `${maven.home}`  
+**User Property:** `unleash.mavenHome`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("maven.home")
+private String mavenHome;
+```
+
+
+Optional Parameters
+-------------------
+| Name | Type | Default Value | Description |
+|------|:----:|:-------------:|-------------|
+| developmentVersion | `String` | `-` | The global version to assign for the next development iteration. If this parameter is set and the release is performed on a multi-module project this development version will be assigned to all modules of the project.<br>**User Property:** unleash.developmentVersion<br>**Since:** `1.0.0` |
