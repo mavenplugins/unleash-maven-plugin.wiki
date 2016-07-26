@@ -4,4 +4,4 @@ The Unleash Maven Plugin is an alternative to the Maven Release Plugin. It imple
 Available Goals
 ---------------
 * **[unleash:perform](https://github.com/shillner/unleash-maven-plugin/wiki/unleash:perform)**  
-  Performs the Maven release from your working copy. No further preparation or cleanup is necessary.
+  Performs the Maven release from your working copy. No further preparation or cleanup is necessary. Automatically rolls back failed releases.
