@@ -60,7 +60,7 @@ Sometimes it is necessary to provide SCM credentials to the SCM provider. This c
 mvn unleash:perform -Dunleash.scmUsername=... -Dunleash.scmPassword=...
 ```
 
-### Change The Workflow
+### Changing The Workflow
 One of the core features of this plugin is to provide maximum flexibility by letting the user decide _what_ the plugin/goal does and _when_ it is done. This can be achieved by overriding the default workflow of the goal with a custom one. For that you only have to store your custom workflow in a file and provide the filepath to the plugingoal:
 
 ```
@@ -68,3 +68,62 @@ mvn unleash:perform -Dworkflow=[path_to_your_workflow_file]
 ```
 
 Before overriding the workflow it would be useful to know about the default workflow and processing steps that are available for use. More info on that is available here: [Maven CDI Utils](https://github.com/shillner/maven-maven-cdi-plugin-utils/wiki)
+
+### Adding Custom Processing Steps
+Changing the default workflow by reorganizing the available processing steps or leaving out some of them is just one way to adapt the goal to your needs. Another one is to add further functionality that is shipped as different libraries or implemented by yourself. You can achieve this by adding the appropriate library to the plugin classpath (plugin dependency) and include steps provided by this library in your workflow. The library [CDI Plugin Hooks](https://github.com/shillner/maven-cdi-plugin-hooks) provides some common processing step implementations, f.i. to execute shell commands, invoke maven goals or fire HTTP requests. This one is also used in the example below:
+
+```xml
+<project>
+  ...
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>com.itemis.maven.plugins</groupId>
+          <artifactId>unleash-maven-plugin</artifactId>
+          <version>1.0.0</version>
+          <dependencies>
+            <!-- scm-provider dependency -->
+            <dependency>
+              <groupId>com.itemis.maven.plugins</groupId>
+              <artifactId>cdi-plugin-hooks</artifactId>
+              <version>0.1.1</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
+```
+
+Adapted workflow with two exec steps, one at the beginning and one at the end. The workflow is stored in `workflows/customPerform` directly in the project:
+
+```
+exec[1]
+storeScmRevision
+checkProjectVersions
+checkParentVersions
+checkDependencies
+checkPlugins
+checkPluginDependencies
+prepareVersions
+checkAether
+setReleaseVersions
+addSpyPlugin
+buildReleaseArtifacts
+removeSpyPlugin
+checkForScmChanges
+tagScm
+detectReleaseArtifacts
+setDevVersion
+installArtifacts
+deployArtifacts
+exec[2]
+```
+
+Calling the plugin with data for the exec steps. The first echos `START` and the second echos `FINISH`:
+
+```
+mvn unleash:perform -Dworkflow=workflows/customPerform -Dexec[1]="echo START" -Dexec[2]="echo FINISH"
+```
