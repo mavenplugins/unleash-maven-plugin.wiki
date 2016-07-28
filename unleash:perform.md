@@ -53,7 +53,7 @@ Required Parameters
 | [[tagNamePattern|unleash:perform#tagnamepattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
 
 ### allowLocalReleaseArtifacts
-Whether the expected release artifacts are allowed in the local repository or not.
+This parameter specifies whether the release build tolerates release artifacts in the local repository or not. If the parameter value is set to `true` then the build will resume even if artifacts with the respective release version are present in the local repository. These artifacts will be overridden when the build installs the release artifacts into your local repository.
 
 **Type:** `boolean`  
 **Default Value:** `true`  
@@ -68,7 +68,8 @@ private boolean allowLocalReleaseArtifacts;
 ```
 
 ### commitBeforeTagging
-Whether to commit before creating the SCM tag or tag from the local working copy.
+Set this parameter to `true` if your release build shall create an SCM commit on your current branch prior to create the SCM tag containing the release sources. The tag will then be created from that commit. If the parameter is set to `false` then the SCM tag will be created from your local working copy instead.  
+Creating the tag from your local working copy has the advantage that incoming commits on the remote branch won't disturb the release build which is why this has been made the default behavior.
 
 **Type:** `boolean`  
 **Default Value:** `false`  
@@ -83,22 +84,7 @@ private boolean commitBeforeTagging;
 ```
 
 ### mavenHome
-The installation directory of the Maven instance to use for building the release.
-
-**Type:** `java.lang.String`  
-**Default Value:** `@{project.version}`  
-**User Property:** `unleash.tagNamePattern`  
-**Valid Since:** `1.0.0`  
-**Valid Until:**   
-**CDI Injection:**
-```java
-@Inject
-@Named("tagNamePattern")
-private String tagNamePattern;
-```
-
-### tagNamePattern
-The pattern for generating the name of the SCM tag.
+The actual building of the project's release version happens in a separate Maven invocation. For this invocation the home directory of the Maven installation to be used for the release build must be specified. By default this variable is set to the same installation as used by the current build process.
 
 **Type:** `java.lang.String`  
 **Default Value:** `${maven.home}`  
@@ -110,6 +96,36 @@ The pattern for generating the name of the SCM tag.
 @Inject
 @Named("maven.home")
 private String mavenHome;
+```
+
+### tagNamePattern
+The calculation of the SCM tag names can be influenced by a pattern to be used. The pattern supports some basic variable substitutions that are:  
+
+| Variable | Replacement Value |
+|----------|-------------------|
+| @{project.groupId} | The groupId of the project that is built |
+| @{project.artifactId} | The artifactId of the project that is built |
+| @{project.version} | The version of the project that is built |
+
+Examples (building com.example:test:1.0.0):  
+
+| Pattern | Generated Tag Name |
+|---------|--------------------|
+| release-test | release-test |
+| @{project.version} | 1.0.0 |
+| @{project.artifactId}-@{project.version} | test-1.0.0 |
+| release[@{project.groupId}:@{project.artifactId}:@{project.version}] | release[com.example:test:1.0.0] |
+
+**Type:** `java.lang.String`  
+**Default Value:** `@{project.version}`  
+**User Property:** `unleash.tagNamePattern`  
+**Valid Since:** `1.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("tagNamePattern")
+private String tagNamePattern;
 ```
 
 
