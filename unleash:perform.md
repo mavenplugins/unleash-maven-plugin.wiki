@@ -142,7 +142,7 @@ Optional Parameters
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access. |
 
 ### developmentVersion
-The global version assigned for the preparation of the next development cycle.
+This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
 
 **Type:** `java.lang.String`  
 **Default Value:**   
@@ -157,7 +157,7 @@ private String developmentVersion;
 ```
 
 ### profiles
-The profiles that shall be activated during release build.
+Use this parameter to specify profiles that shall be activated during the release build. This does not affect automatic profile activation as by environment variables or the presence of files.
 
 **Type:** `java.util.List<java.lang.String>`  
 **Default Value:**   
@@ -172,7 +172,7 @@ private List<String> profiles;
 ```
 
 ### releaseArgs
-Additional arguments to be passed to the release build.
+Specify additional arguments for the release build here. Arguments can be system properties (-D...), batch mode (-B), debug mode (-X) or anything else you can pass to the build.
 
 **Type:** `java.lang.String`  
 **Default Value:**   
@@ -187,7 +187,7 @@ private String releaseArgs;
 ```
 
 ### releaseVersion
-The global release version for all modules.
+This parameter can be used to assign a single release version to all modules of a multi-module project. A release version is not a SNAPSHOT version and will be used for the SCM tag that is created during the release as well as the artifacts that are created during the release build. These artifacts are then installed and deployed afterwards.
 
 **Type:** `java.lang.String`  
 **Default Value:**   
@@ -202,7 +202,7 @@ private String releaseVersion;
 ```
 
 ### scmMessagePrefix
-A prefix for SCM commit messages.
+The plugin performs some modifying SCM operations during the release build, f.i. committing the development version or creating the tag. Each of these commits gets an own message which can be prefixed to indicate the operation has been performed by the plugin. You can customize this prefix as you'd like to have it using this parameter.
 
 **Type:** `java.lang.String`  
 **Default Value:** `[unleash-maven-plugin]` (since 1.0.2)  
@@ -217,7 +217,7 @@ private String scmMessagePrefix;
 ```
 
 ### scmPassword
-The password for modifying SCM access.
+Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your SCM password to be used during the release build.
 
 **Type:** `java.lang.String`  
 **Default Value:**   
@@ -232,7 +232,7 @@ private String scmPassword;
 ```
 
 ### scmUsername
-The username for modifying SCM access.
+Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your SCM username to be used during the release build.
 
 **Type:** `java.lang.String`  
 **Default Value:**   
