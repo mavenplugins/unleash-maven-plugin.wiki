@@ -4,7 +4,7 @@ If you require a provider for an other SCM you are free to implement another pro
 
 Assuming we'd like to implement a provider for the CVS SCM we'd have to do the following:
 
-1. Create a new project and add the scm-provider API to the classpath of the project. Using Maven you should add the following dependency (use the latest version):
+* Create a new project and add the scm-provider API to the classpath of the project. Using Maven you should add the following dependency (use the latest version):
 
 ```xml
 <dependency>
@@ -14,7 +14,7 @@ Assuming we'd like to implement a provider for the CVS SCM we'd have to do the f
 </dependency>
 ```
 
-2. Create a class that implements the `ScmProvider` interface. Add the `ScmProviderType` annotation to your class and register it for the SCM with id `cvs`:
+* Create a class that implements the `ScmProvider` interface. Add the `ScmProviderType` annotation to your class and register it for the SCM with id `cvs`:
 
 ```java
 import com.itemis.maven.plugins.unleash.scm.ScmProvider;
@@ -38,7 +38,7 @@ public class ScmProviderCVS implements ScmProvider {
 }
 ```
 
-3. Build and package the jar and add it as a dependency to the unleash-maven-plugin which is enough for the plugin to detect the provider and register it for SCMs with id `cvs`:
+* Build and package the jar and add it as a dependency to the unleash-maven-plugin which is enough for the plugin to detect the provider and register it for SCMs with id `cvs`:
 
 ```xml
 <project>
@@ -64,4 +64,4 @@ public class ScmProviderCVS implements ScmProvider {
 </project>
 ```
 
-4. Add the appropriate SCM connections strings to your Maven project so that the plugin can dispatch the SCM type by id. The connection Strings follow the default format starting with `scm:<provider-name>:` the full format is specified here: [Maven SCM URL Format](https://maven.apache.org/archives/maven-1.x/plugins/scm/scmurl.html)
+* Add the appropriate SCM connections strings to your Maven project so that the plugin can dispatch the SCM type by id. The connection Strings follow the default format starting with `scm:<provider-name>:` the full format is specified here: [Maven SCM URL Format](https://maven.apache.org/archives/maven-1.x/plugins/scm/scmurl.html)
