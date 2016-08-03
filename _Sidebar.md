@@ -1,6 +1,7 @@
 # [Home](https://github.com/shillner/unleash-maven-plugin/wiki)
 1. Goals
   * [[unleash:perform|unleash:perform]]
+  * [[unleash:perform-tycho|unleash:perform-tycho]]
 1. [[Usage|Usage]]
 1. [[Examples|Examples]]
   * [[A Simple Release Build|A-Simple-Release-Build]]
