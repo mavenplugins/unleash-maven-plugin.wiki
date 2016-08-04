@@ -2,7 +2,7 @@ The Eclipse Tycho-based release build is very similar to the standard release bu
 
 `mvn unleash:perform-tycho`
 
-This triggers the goal [[perform-tycho|[unleash:perform tycho]] which has a slightly different workflow than the one of the [[perform]|[unleash:perform#default-workflow]] goal.
+This triggers the goal [[perform-tycho]|[unleash:perform tycho]] which has a slightly different workflow than the one of the [[perform]|[unleash:perform#default-workflow]] goal.
 
 
 What Is Different
