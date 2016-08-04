@@ -65,22 +65,22 @@ deployArtifacts
 
 This workflow splits up the release building and deployment into several tasks and orchestrates them in their logically correct order. Each step implements a small aspect of the whole process and is fully reversible. These are the basic steps that are done:
 
-1. Check all necessary requirements at the beginning and fail fast in case of unmet requirements
+1. **Check all necessary requirements at the beginning and fail fast in case of unmet requirements**
   * Are projects releasable (at least one module must have a SNAPSHOT version)
   * SNAPSHOT parents are not allowed
   * No SNAPSHOT dependencies or plugins are allowed
   * Release artifacts must not be present in aether (remote repositories)
-2. Set the release versions and build the project
+2. **Set the release versions and build the project**
   * The project will be built only once and no additional SCM checkouts are performed
   * Builds from your local working directory
-3. Freeze the build in an SCM tag
+3. **Freeze the build in an SCM tag**
   * The release build sources and settings are frozen in a tag
   * Tagging can also be performed if there are incoming remote commits if tagging from local working copy is enabled
-4. Update the project for the next development cycle
+4. **Update the project for the next development cycle**
   * Sets the next development (SNAPSHOT) versions where necessary
   * Commits the changed POMs to the current working branch
   * Can also be performed on incoming remote commits, even if the remote commits change POM files. A builtin merge algorithm is able to determine the changes and update the POMs with the correct version before committing them.
-5. Install and deploy the artifacts at the very end
+5. **Install and deploy the artifacts at the very end**
   * Since the deployment of the release artifacts is not reversible it is performed at the very end of the workflow
   * If anything goes wrong before deploying the aritfacts this step is never triggered.
 
