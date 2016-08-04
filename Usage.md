@@ -23,11 +23,11 @@ Before you can build releases with the unleash-maven-plugin some things must be 
           <artifactId>unleash-maven-plugin</artifactId>
           <version>1.0.0</version>
           <dependencies>
-          <dependency>
-            <groupId>com.itemis.maven.plugins</groupId>
-            <artifactId>unleash-scm-provider-git</artifactId>
-            <version>1.0.0</version>
-          </dependency>
+            <dependency>
+              <groupId>com.itemis.maven.plugins</groupId>
+              <artifactId>unleash-scm-provider-git</artifactId>
+              <version>1.0.0</version>
+            </dependency>
           </dependencies>
         </plugin>
       </plugins>
