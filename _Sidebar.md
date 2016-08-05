@@ -9,7 +9,6 @@
   * [[Perform An Eclipse Tycho Release Build|Perform-An-Eclipse-Tycho-Release-Build]]
   * [[Some Customizations|Some-Customizations]]
   * [[Overriding The Workflow|Overriding-The-Workflow]]
-  * [[Adding Further Functionality|Adding-Further-Functionality]]
   * [[Implementing A Custom SCM Provider|Implementing-A-Custom-SCM-Provider]]
   * [[Implementing Custom Processing Steps|Implementing-Custom-Processing-Steps]]
 1. [[FAQ|FAQ]]
