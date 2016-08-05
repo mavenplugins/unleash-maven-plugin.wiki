@@ -7,8 +7,10 @@ This release provides the main release feature which is encapsuled in goal [[unl
 ### 1.0.1
 * CDI base library upgrade due to a bugfix (workflow serialization)
 * Bugfix for dependency version checks (affects multi-module projects only)
+
 ### 1.0.2
 * Changed the default value of the parameter `scmMessagePrefix` from empty String to `[unleash-maven-plugin]`
+
 ### 1.0.3
 This release has been made accidentially and does not differ from 1.1.0.
 
