@@ -12,7 +12,7 @@ This release provides the main release feature which is encapsuled in goal [[unl
 * Changed the default value of the parameter `scmMessagePrefix` from empty String to `[unleash-maven-plugin]`
 
 ### 1.0.3
-This release has been made accidentially and does not differ from 1.1.0.
+* This release has been made accidentially and does not differ from 1.1.0.
 
 
 1.1.0
@@ -22,4 +22,7 @@ Introduces the goal [[unleash:perform-tycho|unleash:perform tycho]] for performi
 **Unfortunately this build is broken!** Bug [14](https://github.com/shillner/maven-cdi-plugin-utils/issues/14) of the CDI base library was the cause that the goal [[unleash:perform|unleash:perform]] was not usable anymore after adding the second goal for tycho builds.
 
 ### 1.1.1
-Upgraded the CDI base library which fixed bug [14](https://github.com/shillner/maven-cdi-plugin-utils/issues/14). Both goals behave now as expected.
+* Upgraded the CDI base library which fixed bug [14](https://github.com/shillner/maven-cdi-plugin-utils/issues/14). Both goals behave now as expected.
+
+### 1.1.2
+* Bugfix for Maven invocation when building the release. There was an NPE when release build returns with an exit code and no exception has been thrown.
