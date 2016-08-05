@@ -16,6 +16,14 @@ Workflow overriding is simply done by storing your adapted workflow in a file an
 
 `mvn unleash:perform -Dworkflow=<path_to_your_workflow>`
 
+You can check if the goal uses the correct workflow (your customized one instead of the default one) by either observing the log output during the build run. If your workflow has been loaded correctly the following line will occur there:
+
+`[INFO] 15:17:14,525  Workflow of goal 'cdi-test:test1' will be overriden by file '<path_to_your_workflow>'.`
+
+Another option the verify that the goal takes your workflow is to print the currently used workflow only instead of running the processing logic:
+
+`mvn unleash:perform -Dworkflow=<path_to_your_workflow> -DprintWorkflow`
+
 
 The Workflow Format
 -------------------
