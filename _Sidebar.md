@@ -7,7 +7,6 @@
 1. [[Examples|Examples]]
   * [[A Simple Release Build|A-Simple-Release-Build]]
   * [[Perform An Eclipse Tycho Release Build|Perform-An-Eclipse-Tycho-Release-Build]]
-  * [[Some Customizations|Some-Customizations]]
   * [[Overriding The Workflow|Overriding-The-Workflow]]
   * [[Implementing A Custom SCM Provider|Implementing-A-Custom-SCM-Provider]]
   * [[Implementing Custom Processing Steps|Implementing-Custom-Processing-Steps]]
