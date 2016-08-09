@@ -26,3 +26,8 @@ Introduces the goal [[unleash:perform-tycho|unleash:perform tycho]] for performi
 
 ### 1.1.2
 * Bugfix for Maven invocation when building the release. There was an NPE when release build returns with an exit code and no exception has been thrown.
+
+
+1.2.0
+=====
+Extension of the SCM provider API with a history feature. It is now possible to request the commit history of the repository and apply some filters to it such as revision ranges or message filters.
