@@ -99,13 +99,7 @@ private String mavenHome;
 ```
 
 ### tagNamePattern
-The calculation of the SCM tag names can be influenced by a pattern to be used. The pattern supports some basic variable substitutions that are:  
-
-| Variable | Replacement Value |
-|----------|-------------------|
-| @{project.groupId} | The groupId of the project that is built |
-| @{project.artifactId} | The artifactId of the project that is built |
-| @{project.version} | The version of the project that is built |
+The calculation of the SCM tag names can be influenced by a pattern. The pattern supports variable expansion as Maven does. You can use all variable references that are also usable within a Maven build but instead of wrapping the variable names in `${}` you will have to use `@{}`.
 
 Examples (building com.example:test:1.0.0):  
 
@@ -115,6 +109,8 @@ Examples (building com.example:test:1.0.0):
 | @{project.version} | 1.0.0 |
 | @{project.artifactId}-@{project.version} | test-1.0.0 |
 | release[@{project.groupId}:@{project.artifactId}:@{project.version}] | release[com.example:test:1.0.0] |
+| @{project.build.finalName} | release-test-1.0.0 |
+| release-@{project.version} (@{env.user}) | release-1.0.0 (jenkins) |
 
 **Type:** `java.lang.String`  
 **Default Value:** `@{project.version}`  
