@@ -31,3 +31,8 @@ Introduces the goal [[unleash:perform-tycho|unleash:perform tycho]] for performi
 1.2.0
 -----
 Extension of the SCM provider API with a history feature. It is now possible to request the commit history of the repository and apply some filters to it such as revision ranges or message filters.
+
+### 1.2.1
+* changed some logging output ([Issue #34](https://github.com/shillner/unleash-maven-plugin/issues/34))
+* Fixed [Bug #35](https://github.com/shillner/unleash-maven-plugin/issues/35) which caused the dependency check to fail if a module of a multi-module project referenced another module of the same project using `${project.version}` and classifiers.
+* Extension of the SCM provider API with a diff feature ([Issue #33](https://github.com/shillner/unleash-maven-plugin/issues/33)). this feature should only be available from version 1.3.0 but has accidentially been merged previously.
