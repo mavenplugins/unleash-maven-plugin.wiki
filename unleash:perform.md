@@ -134,8 +134,9 @@ Optional Parameters
 | [[releaseArgs|unleash:perform#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
-| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access. |
-| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access. |
+| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
+| [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
+| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
@@ -225,6 +226,21 @@ Modifying SCM operations usually require an authorization and sometimes it is ne
 @Inject
 @Named("scmPassword")
 private String scmPassword;
+```
+
+### scmSshPassphrase
+Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your private key passphrase to be used for SSH public/private key authentication.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmSshPassphrase`  
+**Valid Since:** `2.0.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmSshPassphrase")
+private String scmSshPassphrase;
 ```
 
 ### scmUsername
