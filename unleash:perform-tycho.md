@@ -49,10 +49,10 @@ Required Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| [[allowLocalReleaseArtifacts|unleash:perform#allowlocalreleaseartifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
-| [[commitBeforeTagging|unleash:perform#commitbeforetagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
-| [[mavenHome|unleash:perform#mavenhome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
-| [[tagNamePattern|unleash:perform#tagnamepattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
+| [[allowLocalReleaseArtifacts|unleash:perform-tycho#allowlocalreleaseartifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
+| [[commitBeforeTagging|unleash:perform-tycho#commitbeforetagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
+| [[mavenHome|unleash:perform-tycho#mavenhome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
+| [[tagNamePattern|unleash:perform-tycho#tagnamepattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
 
 ### allowLocalReleaseArtifacts
 This parameter specifies whether the release build tolerates release artifacts in the local repository or not. If the parameter value is set to `true` then the build will resume even if artifacts with the respective release version are present in the local repository. These artifacts will be overridden when the build installs the release artifacts into your local repository.
@@ -131,14 +131,14 @@ Optional Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
-| [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
-| [[releaseArgs|unleash:perform#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
+| [[developmentVersion|unleash:perform-tycho#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
+| [[profiles|unleash:perform-tycho#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
+| [[releaseArgs|unleash:perform-tycho#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
-| [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
-| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
-| [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
-| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
+| [[scmMessagePrefix|unleash:perform-tycho#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
+| [[scmPassword|unleash:perform-tycho#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
+| [[scmSshPassphrase|unleash:perform-tycho#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
+| [[scmUsername|unleash:perform-tycho#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
