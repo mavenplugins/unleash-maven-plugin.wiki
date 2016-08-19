@@ -36,3 +36,16 @@ Extension of the SCM provider API with a history feature. It is now possible to 
 * changed some logging output ([Issue #34](https://github.com/shillner/unleash-maven-plugin/issues/34))
 * Fixed [Bug #35](https://github.com/shillner/unleash-maven-plugin/issues/35) which caused the dependency check to fail if a module of a multi-module project referenced another module of the same project using `${project.version}` and classifiers.
 * Extension of the SCM provider API with a diff feature ([Issue #33](https://github.com/shillner/unleash-maven-plugin/issues/33)). this feature should only be available from version 1.3.0 but has accidentially been merged previously.
+
+
+2.0.0
+=====
+New major release due to an a break in the SCM provider API. Providers are now initialized in a different way.
+* [#31](https://github.com/shillner/unleash-maven-plugin/issues/31): The build step that performs the actual release build got a fix that it now can use the configured global and user settings.
+* [#32](https://github.com/shillner/unleash-maven-plugin/issues/32): Reworked the parameter resolution for tag name patterns and the base plugin also applies this strategy now for processing step execution context data. It is now possible to use any variable reference in those parameters that is supported by maven. Format is `@{...}` instead of `${...}`.
+* [#36](https://github.com/shillner/unleash-maven-plugin/issues/36): Basic support for SSH-based SCM connectors. Public key authentication is supported throug the passphrase parameter. The corresponding SCM provider implementations must implement SSH support. This is the current status:
+  * [unleash-scm-provider-svn](https://github.com/shillner/unleash-scm-provider-svn) (2.0.0): There is currently no support for SSH-based connections!
+  * [unleash-scm-provider-git](https://github.com/shillner/unleash-scm-provider-git) (2.0.0): Supports SSH-based connections in the following ways
+    * On Unix-based systems SSH Agents are supported.
+    * On Windows the usage of Pageant is supported.
+    * If the passphrase parameter of the Mojo is set, the specified passphrase has precedence over the usage of the agent.
