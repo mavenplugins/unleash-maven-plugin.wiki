@@ -233,6 +233,8 @@ private String scmPassword;
 ### scmSshPassphrase
 Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your private key passphrase to be used for SSH public/private key authentication.
 
+SSH-based connection is provider specific so that this parameter might have no effect for some provider implementations. Furthermore the providers might support the usage of SSH agents which make the usage of this parameter obsolete. Nevertheless, if this parameter is set it has precedence over the usage of agents.
+
 **Type:** `java.lang.String`  
 **Default Value:**   
 **User Property:** `unleash.scmSshPassphrase`  
