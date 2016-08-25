@@ -11,3 +11,9 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 2.1.0
 =====
+* [#22](https://github.com/shillner/unleash-maven-plugin/issues/22): The goals now have additional parameters which can be used to specifiy environment variable names from which the SCM credentials can be retrieved. These parameters are available for SCM username, SCM password and SCM SSH passphrase.
+* [#40](https://github.com/shillner/unleash-maven-plugin/issues/40): Investigated the minimum required Maven version and found an incompatibility with versions below 3.2.1. Added a prerequisite to the POM which brings up an appropriate error message if the version is too old.
+* [#41](https://github.com/shillner/unleash-maven-plugin/issues/41): Refined the SCM API check procedure and added a better error message in case the provided API and the API implemented by the provider are incompatible.
+* [#42](https://github.com/shillner/unleash-maven-plugin/issues/42): Fixed an error that causes the build to abort under certain conditions. The problem was that the spy-plugin has been added to the wrong build section in a special case which could cause the build to run without the spy-plugin execution. Thus the release artifacts cannot be determined for installation and deployment.
+* [#44](https://github.com/shillner/unleash-maven-plugin/issues/44): Fixed a wrong check for SNAPSHOT dependencies. The check was incorrect for multi-module projects where modules reference each other using different packaging types.
+* Smaller stability fixes
