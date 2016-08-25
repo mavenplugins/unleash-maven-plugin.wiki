@@ -134,14 +134,14 @@ Optional Parameters
 | [[developmentVersion|unleash:perform-tycho#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [[profiles|unleash:perform-tycho#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
 | [[releaseArgs|unleash:perform-tycho#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
-| [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
+| [[releaseVersion|unleash:perform-tycho#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform-tycho#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
-| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
-| [[scmPasswordEnvVar|unleash:perform#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
-| [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
-| [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
-| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
-| [[scmUsernameEnvVar|unleash:perform#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
+| [[scmPassword|unleash:perform-tycho#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
+| [[scmPasswordEnvVar|unleash:perform-tycho#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
+| [[scmSshPassphrase|unleash:perform-tycho#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
+| [[scmSshPassphraseEnvVar|unleash:perform-tycho#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
+| [[scmUsername|unleash:perform-tycho#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
+| [[scmUsernameEnvVar|unleash:perform-tycho#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
