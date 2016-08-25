@@ -135,8 +135,11 @@ Optional Parameters
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
+| [[scmPasswordEnvVar|unleash:perform#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
 | [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
+| [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
+| [[scmUsernameEnvVar|unleash:perform#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
@@ -228,6 +231,21 @@ Modifying SCM operations usually require an authorization and sometimes it is ne
 private String scmPassword;
 ```
 
+### scmPasswordEnvVar
+Instead of using the scmPassword parameter and passing the password as plaintext to the plugin there is also the option to add the password to an environment variable and specify the name of this variable using this parameter. The plugin will then retrieve the password from that environment variable. If the parameter `scmPassword` is also set the specified password has always precedence over the one retrieved from the environment.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmPasswordEnvVar`  
+**Valid Since:** `2.1.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmPasswordEnvVar")
+private String scmPasswordEnvVar;
+```
+
 ### scmSshPassphrase
 Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your private key passphrase to be used for SSH public/private key authentication.
 
@@ -245,6 +263,21 @@ SSH-based connection is provider specific so that this parameter might have no e
 private String scmSshPassphrase;
 ```
 
+### scmSshPassphraseEnvVar
+Instead of using the `scmSshPassphrase` parameter and passing the passphrase as plaintext to the plugin there is also the option to add the passphrase to an environment variable and specify the name of this variable using this parameter. The plugin will then retrieve the passphrase from that environment variable. If the parameter `scmSshPassphrase` is also set the specified passphrase has always precedence over the one retrieved from the environment.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmSshPassphraseEnvVar`  
+**Valid Since:** `2.1.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmSshPassphraseEnvVar")
+private String scmSshPassphrase;
+```
+
 ### scmUsername
 Modifying SCM operations usually require an authorization and sometimes it is necessary to pass the credentials to the plugin if it is not cached by the system. Use this parameter to specify your SCM username to be used during the release build.
 
@@ -258,4 +291,19 @@ Modifying SCM operations usually require an authorization and sometimes it is ne
 @Inject
 @Named("scmUsername")
 private String scmUsername;
+```
+
+### scmUsernameEnvVar
+Instead of using the `scmUsername` parameter and passing the username as plaintext to the plugin there is also the option to add the username to an environment variable and specify the name of this variable using this parameter. The plugin will then retrieve the username from that environment variable. If the parameter `scmUsername` is also set the specified username has always precedence over the one retrieved from the environment.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmUsernameEnvVar`  
+**Valid Since:** `2.1.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmUsernameEnvVar")
+private String scmUsernameEnvVar;
 ```
