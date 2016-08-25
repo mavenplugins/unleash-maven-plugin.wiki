@@ -11,4 +11,6 @@
   * [[Implementing A Custom SCM Provider|Implementing-A-Custom-SCM-Provider]]
   * [[Implementing Custom Processing Steps|Implementing-Custom-Processing-Steps]]
 1. [[FAQ|FAQ]]
-1. [[Release Notes|Release-Notes]]
+1. Release Notes
+  * [[1.x|Release-Notes:-1.x]]
+  * [[2.x|Release-Notes:-2.x]]
