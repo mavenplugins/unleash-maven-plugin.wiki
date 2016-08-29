@@ -131,7 +131,7 @@ Optional Parameters
 |------|:----:|:-------------:|-------------|
 | [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
-| [[releaseArgs|unleash:perform#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
+| [[releaseArgs|unleash:perform#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
@@ -178,12 +178,26 @@ Specify additional arguments for the release build here. Arguments can be system
 **Default Value:**   
 **User Property:** `unleash.releaseArgs`  
 **Valid Since:** `1.0.0`  
-**Valid Until:**   
+**Valid Until:** `2.1.0`  
 **CDI Injection:**
 ```java
 @Inject
 @Named("releaseArgs")
 private String releaseArgs;
+```
+
+***
+
+**Type:** `java.util.List<java.lang.String>`  
+**Default Value:**   
+**User Property:** `unleash.releaseArgs`  
+**Valid Since:** `2.1.1`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseArgs")
+private Properties releaseArgs;
 ```
 
 ### releaseVersion
