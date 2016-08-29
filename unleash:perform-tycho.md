@@ -133,7 +133,7 @@ Optional Parameters
 |------|:----:|:-------------:|-------------|
 | [[developmentVersion|unleash:perform-tycho#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [[profiles|unleash:perform-tycho#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
-| [[releaseArgs|unleash:perform-tycho#releaseargs]] | `String` | | Additional arguments to be passed to the release build. |
+| [[releaseArgs|unleash:perform-tycho#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
 | [[releaseVersion|unleash:perform-tycho#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform-tycho#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform-tycho#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
@@ -180,13 +180,26 @@ Specify additional arguments for the release build here. Arguments can be system
 **Default Value:**   
 **User Property:** `unleash.releaseArgs`  
 **Valid Since:** `1.0.0`  
-**Valid Until:**   
+**Valid Until:** `2.1.0`  
 **CDI Injection:**
 ```java
 @Inject
 @Named("releaseArgs")
 private String releaseArgs;
 ```
+
+***
+
+**Type:** `java.util.List<java.lang.String>`  
+**Default Value:**   
+**User Property:** `unleash.releaseArgs`  
+**Valid Since:** `2.1.1`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseArgs")
+private Properties releaseArgs;
 
 ### releaseVersion
 This parameter can be used to assign a single release version to all modules of a multi-module project. A release version is not a SNAPSHOT version and will be used for the SCM tag that is created during the release as well as the artifacts that are created during the release build. These artifacts are then installed and deployed afterwards.
