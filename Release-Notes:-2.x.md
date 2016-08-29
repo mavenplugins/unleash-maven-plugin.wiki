@@ -19,3 +19,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 * [#42](https://github.com/shillner/unleash-maven-plugin/issues/42): Fixed an error that causes the build to abort under certain conditions. The problem was that the spy-plugin has been added to the wrong build section in a special case which could cause the build to run without the spy-plugin execution. Thus the release artifacts cannot be determined for installation and deployment.
 * [#44](https://github.com/shillner/unleash-maven-plugin/issues/44): Fixed a wrong check for SNAPSHOT dependencies. The check was incorrect for multi-module projects where modules reference each other using different packaging types.
 * Smaller stability fixes
+
+### 2.1.1
+* [#45](https://github.com/shillner/unleash-maven-plugin/issues/45): Fixed wrong properties passing to the actual Maven release build.
