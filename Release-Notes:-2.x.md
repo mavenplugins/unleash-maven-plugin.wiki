@@ -22,3 +22,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.1.1
 * [#45](https://github.com/shillner/unleash-maven-plugin/issues/45): Fixed wrong properties passing to the actual Maven release build.
+
+### 2.1.2
+* [#48](https://github.com/shillner/unleash-maven-plugin/issues/48): Fixed wrong artifact installation and deployment in case of multi-module projects (wrong reactor POM).
