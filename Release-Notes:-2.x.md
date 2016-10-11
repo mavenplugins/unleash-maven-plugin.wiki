@@ -25,3 +25,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.1.2
 * [#48](https://github.com/shillner/unleash-maven-plugin/issues/48): Fixed wrong artifact installation and deployment in case of multi-module projects (wrong reactor POM).
+
+### 2.1.3
+* [#49](https://github.com/shillner/unleash-maven-plugin/issues/49): Fixed failing rollback of step `setDevVersion`. The rollback of this step failed if this step was the actual cause of the rollback. In this case the `from` revision for commit reversion was missing.
