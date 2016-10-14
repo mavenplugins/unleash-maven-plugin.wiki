@@ -13,7 +13,7 @@ Project Requirements
 <project>
   ...
   <scm>
-    <connection>scm:git:git:...</connection>
+    <connection>scm:git:...</connection>
   </scm>
   ...
   <build>
