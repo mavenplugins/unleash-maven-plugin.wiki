@@ -4,6 +4,7 @@
   * [[unleash:perform-tycho|unleash:perform-tycho]]
 1. [[Available Processing Steps Explained|Available-Processing-Steps-Explained]]
 1. [[Usage|Usage]]
+1. [[The Workflow|The-Workflow]]
 1. [[Examples|Examples]]
   * [[A Simple Release Build|A-Simple-Release-Build]]
   * [[Perform An Eclipse Tycho Release Build|Perform-An-Eclipse-Tycho-Release-Build]]
