@@ -28,3 +28,16 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.1.3
 * [#49](https://github.com/shillner/unleash-maven-plugin/issues/49): Fixed failing rollback of step `setDevVersion`. The rollback of this step failed if this step was the actual cause of the rollback. In this case the `from` revision for commit reversion was missing.
+
+
+2.2.0
+=====
+**!!CORRUPTED!! -> Please do not use this version but switch to 2.2.1**
+
+* [#52](https://github.com/shillner/unleash-maven-plugin/issues/52): Fixed some rollback issues of the SCM tagging implementation.
+* Upgraded CDI base library which provides DI and workflow concepts. By this update some additional workflow features have been enabled and are now usable with this plugin. The addional features are described in the Wiki of this project [[The Workflow|The-Workflow]]:
+  * try-finally: The finally-part of the workflow is guaranteed to be processed even if the try-part of the workflow fails.
+  * default processing data: Assign default processing/rollback data to configured hooks when overriding the default workflow.
+
+### 2.2.1
+* [#53](https://github.com/shillner/unleash-maven-plugin/issues/53): Fixed a critical error that broke the whole SCM tagging step.
