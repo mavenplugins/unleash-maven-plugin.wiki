@@ -41,3 +41,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.2.1
 * [#53](https://github.com/shillner/unleash-maven-plugin/issues/53): Fixed a critical error that broke the whole SCM tagging step.
+
+### 2.2.2
+* [#54](https://github.com/shillner/unleash-maven-plugin/issues/54): Fixed a bug which caused deployment issues in certain cases when modules of multi-module projects use parents other than the reactor project.
