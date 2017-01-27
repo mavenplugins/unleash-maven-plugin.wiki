@@ -44,3 +44,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.2.2
 * [#54](https://github.com/shillner/unleash-maven-plugin/issues/54): Fixed a bug which caused deployment issues in certain cases when modules of multi-module projects use parents other than the reactor project.
+
+### 2.2.3
+* [#57](https://github.com/shillner/unleash-maven-plugin/issues/57): Using newer version of the artifact-spy-plugin (1.0.6) which contains a fix for project packagings that do not produce project artifacts of type file.
