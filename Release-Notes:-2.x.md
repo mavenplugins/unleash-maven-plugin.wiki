@@ -47,3 +47,7 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.2.3
 * [#57](https://github.com/shillner/unleash-maven-plugin/issues/57): Using newer version of the artifact-spy-plugin (1.0.6) which contains a fix for project packagings that do not produce project artifacts of type file.
+
+### 2.2.4
+* [#58](https://github.com/shillner/unleash-maven-plugin/issues/58): Adapted the required Maven version from 3.2.1 to 3.2.2 due to API incompatibilities.
+* [#59](https://github.com/shillner/unleash-maven-plugin/issues/59): Refactoring of the aether check for already deployed release artifacts. There is now a distinction between local and remote repositories and the repository ids are also logged for easier problem diagnostic.
