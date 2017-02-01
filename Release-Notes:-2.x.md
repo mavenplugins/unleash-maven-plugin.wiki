@@ -51,3 +51,8 @@ New major release due to an a break in the SCM provider API. Providers are now i
 ### 2.2.4
 * [#58](https://github.com/shillner/unleash-maven-plugin/issues/58): Adapted the required Maven version from 3.2.1 to 3.2.2 due to API incompatibilities.
 * [#59](https://github.com/shillner/unleash-maven-plugin/issues/59): Refactoring of the aether check for already deployed release artifacts. There is now a distinction between local and remote repositories and the repository ids are also logged for easier problem diagnostic.
+
+
+2.3.0
+=====
+* [#58](https://github.com/shillner/unleash-maven-plugin/issues/58): Fixed a major JDK incompatibility issue. Some JDK 1.8 API calls came in during development. These calls have now been replaced by 1.6-compatible pendants. New Requirement is Maven 3.2+ and JDK 1.7+ (required by CDI implementation Weld).
