@@ -201,6 +201,7 @@ private String releaseArgs;
 @Inject
 @Named("releaseArgs")
 private Properties releaseArgs;
+```
 
 ### releaseEnvironmentVariables
 Specify additional environment variables for the release build here. These variables are only available to the actual release build but not to the unleash run that triggers the release build.
