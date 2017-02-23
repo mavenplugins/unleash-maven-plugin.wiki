@@ -56,3 +56,9 @@ New major release due to an a break in the SCM provider API. Providers are now i
 2.3.0
 =====
 * [#58](https://github.com/shillner/unleash-maven-plugin/issues/58): Fixed a major JDK incompatibility issue. Some JDK 1.8 API calls came in during development. These calls have now been replaced by 1.6-compatible pendants. New Requirement is Maven 3.2+ and JDK 1.7+ (required by CDI implementation Weld).
+
+
+2.4.0
+=====
+* [#60](https://github.com/shillner/unleash-maven-plugin/issues/60): Added an option to determine the version segment that shall be increased during the automatic calculation of the next development version. Using this paramter it is possible to increment either of the major, minor or incrementatal version segment for the next snapshot. The default behavior remains unchanged which means that the lowest possible segment (the rightmost one) is adapted. This option is only available for the standard `perform` goal. The tycho goal won't support this behavior by now.
+* [#61](https://github.com/shillner/unleash-maven-plugin/issues/61): It is now possible to specify additional environment variables for the actual release build.
