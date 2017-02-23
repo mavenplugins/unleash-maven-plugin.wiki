@@ -348,11 +348,12 @@ private String scmUsernameEnvVar;
 This parameter sets the strategy for the upgrade of the development version. This strategy can only be seen as a hint as it might be the case that the respective version part is not present or does not contain a numeric part that can be incremented. The determined part of the version is incremented by 1 if it exists and contains a numeric part. If the hint specifies a part that is not applicable for incrementation the fallback strategy `DEFAULT` is applied which increments the lowest possible (rightmost) part of the version.
 
 **Type:** Enum `com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy`  
-**Possible values**
+**Allowed values**
   * **`MAJOR`:** Increments the major part of the version which is the first one.
   * **`MINOR`:** Increments the minor part of the version which is the second one.
   * **`INCREMENTAL`:** Increments the incremental part of the version which is the third one.
   * **`DEFAULT`:** Increments the lowest possible part of the version which is the rightmost one.
+
 **Default Value:** `DEFAULT`  
 **User Property:** `unleash.versionUpgradeStrategy`  
 **Valid Since:** `2.4.0`  
