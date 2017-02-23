@@ -132,6 +132,7 @@ Optional Parameters
 | [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
 | [[releaseArgs|unleash:perform#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
+| [[releaseEnvironmentVariables|unleash:perform#releaseenvironmentvariables]] | `String` | | Additional environment variables for the release build. |
 | [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
 | [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
@@ -140,6 +141,7 @@ Optional Parameters
 | [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 | [[scmUsernameEnvVar|unleash:perform#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
+| [[VersionUpgradeStrategy|unleash:perform#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
@@ -198,6 +200,26 @@ private String releaseArgs;
 @Inject
 @Named("releaseArgs")
 private Properties releaseArgs;
+```
+
+
+### releaseEnvironmentVariables
+Specify additional environment variables for the release build here. These variables are only available to the actual release build but not to the unleash run that triggers the release build.
+The this parameter uses a map-like format:
+* environment variables consist of a key and a value which are separated by `=>`
+* different variable entries are listed in a comma-separated string
+* e.g. `-Dunleash.releaseEnvironment="var1=>xyz, var2=>123"` would set the environment variable `var1` to the value `xyz` as well as the variable `var2` to value `123`
+
+**Type:** `java.lang.String`
+**Default Value:**
+**User Property:** `unleash.releaseEnvironment`
+**Valid Since:** `2.4.0`
+**Valid Until:**
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseEnvVariables")
+private Map<String, String> releaseEnvVariables;
 ```
 
 ### releaseVersion
@@ -320,4 +342,23 @@ Instead of using the `scmUsername` parameter and passing the username as plainte
 @Inject
 @Named("scmUsernameEnvVar")
 private String scmUsernameEnvVar;
+```
+
+### VersionUpgradeStrategy
+This parameter sets the strategy for the upgrade of the development version. This strategy can only be seen as a hint as it might be the case that the respective version part is not present or does not contain a numeric part that can be incremented. The determined part of the version is incremented by 1 if it exists and contains a numeric part. If the hint specifies a part that is not applicable for incrementation the fallback strategy `DEFAULT` is applied which increments the lowest possible (rightmost) part of the version.
+
+**Type:** Enum `com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy`  
+**Possible values**
+  * **`MAJOR`:** Increments the major part of the version which is the first one.
+  * **`MINOR`:** Increments the minor part of the version which is the second one.
+  * **`INCREMENTAL`:** Increments the incremental part of the version which is the third one.
+  * **`DEFAULT`:** Increments the lowest possible part of the version which is the rightmost one.
+**Default Value:** `DEFAULT`  
+**User Property:** `unleash.versionUpgradeStrategy`  
+**Valid Since:** `2.4.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+private com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy versionUpgradeStrategy;
 ```
