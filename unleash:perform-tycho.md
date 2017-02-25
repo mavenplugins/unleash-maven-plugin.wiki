@@ -143,6 +143,7 @@ Optional Parameters
 | [[scmSshPassphraseEnvVar|unleash:perform-tycho#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform-tycho#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 | [[scmUsernameEnvVar|unleash:perform-tycho#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
+| [[versionUpgradeStrategy|unleash:perform-tycho#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
@@ -342,4 +343,24 @@ Instead of using the `scmUsername` parameter and passing the username as plainte
 @Inject
 @Named("scmUsernameEnvVar")
 private String scmUsernameEnvVar;
+```
+
+### VersionUpgradeStrategy
+This parameter sets the strategy for the upgrade of the development version. This strategy can only be seen as a hint as it might be the case that the respective version part is not present or does not contain a numeric part that can be incremented. The determined part of the version is incremented by 1 if it exists and contains a numeric part. If the hint specifies a part that is not applicable for incrementation the fallback strategy `DEFAULT` is applied which increments the lowest possible (rightmost) part of the version.
+
+**Type:** Enum `com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy`  
+**Allowed values**
+  * **`MAJOR`:** Increments the major part of the version which is the first one.
+  * **`MINOR`:** Increments the minor part of the version which is the second one.
+  * **`INCREMENTAL`:** Increments the incremental part of the version which is the third one.
+  * **`DEFAULT`:** Increments the lowest possible part of the version which is the rightmost one.
+
+**Default Value:** `DEFAULT`  
+**User Property:** `unleash.versionUpgradeStrategy`  
+**Valid Since:** `2.4.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+private com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy versionUpgradeStrategy;
 ```
