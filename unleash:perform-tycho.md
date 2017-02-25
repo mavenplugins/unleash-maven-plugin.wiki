@@ -357,7 +357,7 @@ This parameter sets the strategy for the upgrade of the development version. Thi
 
 **Default Value:** `DEFAULT`  
 **User Property:** `unleash.versionUpgradeStrategy`  
-**Valid Since:** `2.4.0`  
+**Valid Since:** `2.4.1`  
 **Valid Until:**   
 **CDI Injection:**
 ```java
