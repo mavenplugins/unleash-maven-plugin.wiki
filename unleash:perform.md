@@ -141,7 +141,7 @@ Optional Parameters
 | [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 | [[scmUsernameEnvVar|unleash:perform#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
-| [[VersionUpgradeStrategy|unleash:perform#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
+| [[versionUpgradeStrategy|unleash:perform#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
