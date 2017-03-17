@@ -67,3 +67,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.4.1
 * [#63](https://github.com/shillner/unleash-maven-plugin/issues/63): Fixed an internal dependency injection problem and implemented the version upgrade strategy for this goal.
+
+### 2.4.2
+* [#68](https://github.com/shillner/unleash-maven-plugin/issues/68): Implemented a propertyResolver that was necessary when checking inactive profiles for snapshot dependencies, plugins and plugin-dependencies. Without the property resolver snapshot dependencies were not recognized if the versions were outsourced to properties, e.g. `<version>${version.xyz}</version>`.
