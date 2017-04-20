@@ -210,11 +210,11 @@ This parameter uses a map-like format:
 * e.g. `-Dunleash.releaseEnvironment="var1=>xyz, var2=>123"` would set the environment variable `var1` to the value `xyz` as well as the variable `var2` to value `123`
 
 **Type:** `java.lang.String`
-**Default Value:**
+**Default Value:**  
 **User Property:** `unleash.releaseEnvironment`
 **Valid Since:** `2.4.0`
-**Valid Until:**
-**CDI Injection:**
+**Valid Until:**  
+**CDI Injection:**  
 ```java
 @Inject
 @Named("releaseEnvVariables")
