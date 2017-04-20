@@ -204,7 +204,7 @@ private Properties releaseArgs;
 
 ### releaseEnvironmentVariables
 Specify additional environment variables for the release build here. These variables are only available to the actual release build but not to the unleash run that triggers the release build.
-The this parameter uses a map-like format:
+This parameter uses a map-like format:
 * environment variables consist of a key and a value which are separated by `=>`
 * different variable entries are listed in a comma-separated string
 * e.g. `-Dunleash.releaseEnvironment="var1=>xyz, var2=>123"` would set the environment variable `var1` to the value `xyz` as well as the variable `var2` to value `123`
