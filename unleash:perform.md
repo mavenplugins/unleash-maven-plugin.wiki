@@ -209,12 +209,12 @@ This parameter uses a map-like format:
 * different variable entries are listed in a comma-separated string
 * e.g. `-Dunleash.releaseEnvironment="var1=>xyz, var2=>123"` would set the environment variable `var1` to the value `xyz` as well as the variable `var2` to value `123`
 
-**Type:** `java.lang.String`
-**Default Value:**  
-**User Property:** `unleash.releaseEnvironment`
-**Valid Since:** `2.4.0`
-**Valid Until:**  
-**CDI Injection:**  
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.releaseEnvironment`  
+**Valid Since:** `2.4.0`  
+**Valid Until:**   
+**CDI Injection:**   
 ```java
 @Inject
 @Named("releaseEnvVariables")
@@ -224,12 +224,12 @@ private Map<String, String> releaseEnvVariables;
 ### releaseVersion
 This parameter can be used to assign a single release version to all modules of a multi-module project. A release version is not a SNAPSHOT version and will be used for the SCM tag that is created during the release as well as the artifacts that are created during the release build. These artifacts are then installed and deployed afterwards.
 
-**Type:** `java.lang.String`  
+**Type:** `java.lang.String`   
 **Default Value:**   
-**User Property:** `unleash.releaseVersion`  
-**Valid Since:** `1.0.0`  
+**User Property:** `unleash.releaseVersion`   
+**Valid Since:** `1.0.0`   
 **Valid Until:**   
-**CDI Injection:**
+**CDI Injection:**   
 ```java
 @Inject
 @Named("releaseVersion")
