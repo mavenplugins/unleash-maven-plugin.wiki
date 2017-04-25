@@ -70,3 +70,9 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.4.2
 * [#68](https://github.com/shillner/unleash-maven-plugin/issues/68): Implemented a propertyResolver that was necessary when checking inactive profiles for snapshot dependencies, plugins and plugin-dependencies. Without the property resolver snapshot dependencies were not recognized if the versions were outsourced to properties, e.g. `<version>${version.xyz}</version>`.
+
+
+2.5.0
+=====
+* [#69](https://github.com/shillner/unleash-maven-plugin/issues/69): Added "toolchain support" to the actual release build. This means that The invocation request of the release build now gets the toolchains.xml file passed that was specified for the original run.
+* [#71](https://github.com/shillner/unleash-maven-plugin/issues/71): Refactored the invocation request preparation so that it uses the originally utilized settings files (user and global) instead of a temprary copy of the user settings.
