@@ -139,7 +139,7 @@ Optional Parameters
 | [[scmMessagePrefix|unleash:perform-tycho#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform-tycho#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
 | [[scmPasswordEnvVar|unleash:perform-tycho#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
-| [[scmSshPrivateKeyEnvVar|unleash:perform#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
+| [[scmSshPrivateKeyEnvVar|unleash:perform-tycho#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
 | [[scmSshPassphrase|unleash:perform-tycho#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
 | [[scmSshPassphraseEnvVar|unleash:perform-tycho#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform-tycho#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
