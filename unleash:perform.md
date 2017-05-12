@@ -137,6 +137,7 @@ Optional Parameters
 | [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
 | [[scmPasswordEnvVar|unleash:perform#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
+| [[scmSshPrivateKeyEnvVar|unleash:perform#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
 | [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
 | [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
 | [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
@@ -279,6 +280,23 @@ Instead of using the scmPassword parameter and passing the password as plaintext
 @Inject
 @Named("scmPasswordEnvVar")
 private String scmPasswordEnvVar;
+```
+
+### scmSshPrivateKeyEnvVar
+This parameter has its main application on Jenkins CI server when using SSH-based checkout with private key authentication. Regular usage of this parameter is not recommended since you are exposing your private key through an environment variable! Instead please try to utilize an Agent for your private key.
+
+The parameter can be used to pass your private key (plain text) to the goal for SSH authentication. The key is then passed to the SCM provider. This parameter actually specifies the name of an environment variable that contains the private key.
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `unleash.scmSshPrivateKeyEnvVar`  
+**Valid Since:** `2.6.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("scmSshPrivateKeyEnvVar")
+private String scmSshPassphrase;
 ```
 
 ### scmSshPassphrase
