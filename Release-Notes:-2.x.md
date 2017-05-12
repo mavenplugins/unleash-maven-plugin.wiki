@@ -76,3 +76,10 @@ New major release due to an a break in the SCM provider API. Providers are now i
 =====
 * [#69](https://github.com/shillner/unleash-maven-plugin/issues/69): Added "toolchain support" to the actual release build. This means that The invocation request of the release build now gets the toolchains.xml file passed that was specified for the original run.
 * [#71](https://github.com/shillner/unleash-maven-plugin/issues/71): Refactored the invocation request preparation so that it uses the originally utilized settings files (user and global) instead of a temprary copy of the user settings.
+
+
+2.6.0
+=====
+* [#72](https://github.com/shillner/unleash-maven-plugin/issues/72): Added the parameter `preserveFixedModuleVersions` to both goals which can be used to exclude fixed (non-snapshot) versions from version upgrades as well as deployment to the remote repository.
+* [#75](https://github.com/shillner/unleash-maven-plugin/issues/75): Fixed a NullPointerException when the default toolchains.xml file of the calling maven process is not present. Toolchain support was added in 2.5.0.
+* [#76](https://github.com/shillner/unleash-maven-plugin/issues/76): Extension of the SSH authentication handling. The SCM provider API has been extended to be able to receive the private key as a parameter and a new parameter has been introduced for the goals: `scmSshPrivateKeyEnvVar`. Note that the main usage scenario for this parameter is with builds on Jenkins (Jenkins plugin 2.3.0 requires this parameter if using SSH-based authentication).
