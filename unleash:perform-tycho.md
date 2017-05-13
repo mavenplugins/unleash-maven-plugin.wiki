@@ -132,6 +132,7 @@ Optional Parameters
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
 | [[developmentVersion|unleash:perform-tycho#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
+| [[preserveFixedModuleVersions|unleash:perform-tycho#preservefixedmoduleversions]]| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
 | [[profiles|unleash:perform-tycho#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
 | [[releaseArgs|unleash:perform-tycho#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
 | [[releaseEnvironmentVariables|unleash:perform-tycho#releaseenvironmentvariables]] | `String` | | Additional environment variables for the release build. |
@@ -139,9 +140,9 @@ Optional Parameters
 | [[scmMessagePrefix|unleash:perform-tycho#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
 | [[scmPassword|unleash:perform-tycho#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
 | [[scmPasswordEnvVar|unleash:perform-tycho#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
-| [[scmSshPrivateKeyEnvVar|unleash:perform-tycho#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
 | [[scmSshPassphrase|unleash:perform-tycho#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
 | [[scmSshPassphraseEnvVar|unleash:perform-tycho#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
+| [[scmSshPrivateKeyEnvVar|unleash:perform-tycho#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
 | [[scmUsername|unleash:perform-tycho#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
 | [[scmUsernameEnvVar|unleash:perform-tycho#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
 | [[versionUpgradeStrategy|unleash:perform-tycho#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
@@ -159,6 +160,21 @@ This parameter can be used to assign a single version for the next development c
 @Inject
 @Named("developmentVersion")
 private String developmentVersion;
+```
+
+### preserveFixedModuleVersions
+Use this parameter to indicate that modules with fixed versions (release versions) shall be excluded during the version upgrading. Furthermore these modules are not uploaded to the remote repository during deployment.
+
+**Type:** `boolean`  
+**Default Value:** `false`  
+**User Property:** `unleash.preserveFixedModuleVersions`  
+**Valid Since:** `2.6.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("preserveFixedModuleVersions")
+private boolean preserveFixedModuleVersions;
 ```
 
 ### profiles
