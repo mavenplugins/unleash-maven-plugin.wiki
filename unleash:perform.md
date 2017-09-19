@@ -38,6 +38,7 @@ checkForScmChanges
 tagScm
 detectReleaseArtifacts
 setDevVersion
+serializeMetadata
 installArtifacts
 deployArtifacts
 ```
@@ -130,6 +131,7 @@ Optional Parameters
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
 | [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
+| [[goals|unleash:perform#goals]] | `List<String>` | `clean,verify` | The goals used during the actual release build. |
 | [[preserveFixedModuleVersions|unleash:perform#preservefixedmoduleversions]]| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
 | [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
 | [[releaseArgs|unleash:perform#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
@@ -158,6 +160,22 @@ This parameter can be used to assign a single version for the next development c
 @Inject
 @Named("developmentVersion")
 private String developmentVersion;
+```
+
+### goals
+This parameter is used to specify the Maven goals that are used during the actual release build. The default value `clean,verify` is justified by the fact that the installation and deployment of the release artifacts is postponed to later workflow steps in order to make the whole process reversible.
+**The usage of this parameter is not recommended since the wrong set of goals can break the whole release process! So please handle with care.**
+
+**Type:** `java.util.List<java.lang.String>`  
+**Default Value:*clean,verify*   
+**User Property:** `unleash.goals`  
+**Valid Since:** `2.7.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("releaseGoals")
+private List<String> goals;
 ```
 
 ### preserveFixedModuleVersions
