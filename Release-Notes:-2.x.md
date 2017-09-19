@@ -83,3 +83,10 @@ New major release due to an a break in the SCM provider API. Providers are now i
 * [#72](https://github.com/shillner/unleash-maven-plugin/issues/72): Added the parameter `preserveFixedModuleVersions` to both goals which can be used to exclude fixed (non-snapshot) versions from version upgrades as well as deployment to the remote repository.
 * [#75](https://github.com/shillner/unleash-maven-plugin/issues/75): Fixed a NullPointerException when the default toolchains.xml file of the calling maven process is not present. Toolchain support was added in 2.5.0.
 * [#76](https://github.com/shillner/unleash-maven-plugin/issues/76): Extension of the SSH authentication handling. The SCM provider API has been extended to be able to receive the private key as a parameter and a new parameter has been introduced for the goals: `scmSshPrivateKeyEnvVar`. Note that the main usage scenario for this parameter is with builds on Jenkins (Jenkins plugin 2.3.0 requires this parameter if using SSH-based authentication).
+
+
+2.7.0
+=====
+* [#78](https://github.com/shillner/unleash-maven-plugin/issues/78): Introduces a new parameter which makes the release goals configurable. Please see the [parameter documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#goals) for more information.
+* [#83](https://github.com/shillner/unleash-maven-plugin/issues/83): A smaller fix which consistently appends a new line to the end of the POM files.
+* [#89](https://github.com/shillner/unleash-maven-plugin/issues/89): Adds a serialization feature for the internal release metadata. Please see the [goal documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform) for more information.
