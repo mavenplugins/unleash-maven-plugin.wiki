@@ -50,7 +50,7 @@ The plugin produces some metadata during the build process which is used to feed
 
 Since it may be useful to have these information at hand after the release build is finished, there is a serialization feature as of version 2.7.0. The metadata are written into a file called `releaseMetadata.properties` lying in the output directory of the project (e.g. `target/releaseMetadata.properties`). In case of multimodule projects the output file is generated into the output directory of the reactor module.
 
-The Serialization of the metadata is performed by a separate workflow step called `serializeMetadata` which gets executed right before the installation step by default (please see the [Default Workflow|unleash:perform#default-workflow]). You may disable this feature by overriding the workflow and removing the id of the step.
+The Serialization of the metadata is performed by a separate workflow step called `serializeMetadata` which gets executed right before the installation step by default (please see the [[Default Workflow|unleash:perform#default-workflow]]). You may disable this feature by overriding the workflow and removing the id of the step.
 
 
 Required Parameters
