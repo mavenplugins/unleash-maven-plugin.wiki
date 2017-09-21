@@ -90,3 +90,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 * [#78](https://github.com/shillner/unleash-maven-plugin/issues/78): Introduces a new parameter which makes the release goals configurable. Please see the [parameter documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#goals) for more information.
 * [#83](https://github.com/shillner/unleash-maven-plugin/issues/83): A smaller fix which consistently appends a new line to the end of the POM files.
 * [#89](https://github.com/shillner/unleash-maven-plugin/issues/89): Adds a serialization feature for the internal release metadata. Please see the [goal documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#release-metadata) for more information.
+
+### 2.7.1
+* [#90](https://github.com/shillner/unleash-maven-plugin/issues/90): Could not handle missing user or global settings files correctly.
