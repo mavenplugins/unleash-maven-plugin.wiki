@@ -50,17 +50,17 @@ The plugin produces some metadata during the build process which is used to feed
 
 Since it may be useful to have these information at hand after the release build is finished, there is a serialization feature as of version 2.7.0. The metadata are written into a file called `releaseMetadata.properties` lying in the output directory of the project (e.g. `target/releaseMetadata.properties`). In case of multimodule projects the output file is generated into the output directory of the reactor module.
 
-The Serialization of the metadata is performed by a separate workflow step called `serializeMetadata` which gets executed right before the installation step by default (please see the [[Default Workflow|unleash:perform#default-workflow]]). You may disable this feature by overriding the workflow and removing the id of the step.
+The Serialization of the metadata is performed by a separate workflow step called `serializeMetadata` which gets executed right before the installation step by default (please see the [Default Workflow](#default-workflow)). You may disable this feature by overriding the workflow and removing the id of the step.
 
 
 Required Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| [[allowLocalReleaseArtifacts|unleash:perform#allowlocalreleaseartifacts]] | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
-| [[commitBeforeTagging|unleash:perform#commitbeforetagging]] | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
-| [[mavenHome|unleash:perform#mavenhome]] | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
-| [[tagNamePattern|unleash:perform#tagnamepattern]] | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
+| [allowLocalReleaseArtifacts](#allowlocalreleaseartifacts) | `boolean` | `true` | Whether release artifacts are allowed in the local repository or not. |
+| [commitBeforeTagging](#commitbeforetagging) | `boolean` | `false` | Whether to commit before creating the SCM tag or tag from the local working copy. |
+| [mavenHome](#mavenhome) | `String` | `${maven.home}` | The installation directory of the Maven instance to use for building the release. |
+| [tagNamePattern](#tagnamepattern) | `String` | `@{project.version}` | The pattern for generating the name of the SCM tag. |
 
 ### allowLocalReleaseArtifacts
 This parameter specifies whether the release build tolerates release artifacts in the local repository or not. If the parameter value is set to `true` then the build will resume even if artifacts with the respective release version are present in the local repository. These artifacts will be overridden when the build installs the release artifacts into your local repository.
@@ -139,22 +139,22 @@ Optional Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
-| [[developmentVersion|unleash:perform#developmentversion]] | `String` | | The global version assigned for the preparation of the next development cycle. |
-| [[goals|unleash:perform#goals]] | `List<String>` | `clean,verify` | The goals used during the actual release build. |
-| [[preserveFixedModuleVersions|unleash:perform#preservefixedmoduleversions]]| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
-| [[profiles|unleash:perform#profiles]]| `List<String>` | | The profiles that shall be activated during release build. |
-| [[releaseArgs|unleash:perform#releaseargs]] | `List<String>` | | Additional arguments to be passed to the release build. |
-| [[releaseEnvironmentVariables|unleash:perform#releaseenvironmentvariables]] | `String` | | Additional environment variables for the release build. |
-| [[releaseVersion|unleash:perform#releaseversion]] | `String` | | The global release version for all modules. |
-| [[scmMessagePrefix|unleash:perform#scmmessageprefix]] | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
-| [[scmPassword|unleash:perform#scmpassword]] | `String` | | The password for modifying SCM access when using username/password authentication. |
-| [[scmPasswordEnvVar|unleash:perform#scmpasswordenvvar]] | `String` | | The name of an environment variable to retrieve the SCM password from. |
-| [[scmSshPassphrase|unleash:perform#scmsshpassphrase]] | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
-| [[scmSshPassphraseEnvVar|unleash:perform#scmsshpassphraseenvvar]] | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
-| [[scmSshPrivateKeyEnvVar|unleash:perform#scmsshprivatekeyenvvar]] | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
-| [[scmUsername|unleash:perform#scmusername]] | `String` | | The username for modifying SCM access when using username/password authentication. |
-| [[scmUsernameEnvVar|unleash:perform#scmusernameenvvar]] | `String` | | The name of an environment variable to retrieve the SCM username from. |
-| [[versionUpgradeStrategy|unleash:perform#versionupgradestrategy]] | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
+| [developmentVersion](#developmentversion) | `String` | | The global version assigned for the preparation of the next development cycle. |
+| [goals](#goals) | `List<String>` | `clean,verify` | The goals used during the actual release build. |
+| [preserveFixedModuleVersions](#preservefixedmoduleversions)| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
+| [profiles](#profiles)| `List<String>` | | The profiles that shall be activated during release build. |
+| [releaseArgs](#releaseargs) | `List<String>` | | Additional arguments to be passed to the release build. |
+| [releaseEnvironmentVariables](#releaseenvironmentvariables) | `String` | | Additional environment variables for the release build. |
+| [releaseVersion](#releaseversion) | `String` | | The global release version for all modules. |
+| [scmMessagePrefix](#scmmessageprefix) | `String` | `[unleash-maven-plugin]` | A prefix for SCM commit messages. |
+| [scmPassword](#scmpassword) | `String` | | The password for modifying SCM access when using username/password authentication. |
+| [scmPasswordEnvVar](#scmpasswordenvvar) | `String` | | The name of an environment variable to retrieve the SCM password from. |
+| [scmSshPassphrase](#scmsshpassphrase) | `String` | | The private key passphrase for modifying SCM access when using SSH public/private key authentication. |
+| [scmSshPassphraseEnvVar](#scmsshpassphraseenvvar) | `String` | | The name of an environment variable to retrieve the private key passphrase from when using SSH public/private key authentication. |
+| [scmSshPrivateKeyEnvVar](#scmsshprivatekeyenvvar) | `String` | | The name of an environment variable that can be used to get the private key for SSH public/private key authentication. |
+| [scmUsername](#scmusername) | `String` | | The username for modifying SCM access when using username/password authentication. |
+| [scmUsernameEnvVar](#scmusernameenvvar) | `String` | | The name of an environment variable to retrieve the SCM username from. |
+| [versionUpgradeStrategy](#versionupgradestrategy) | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
