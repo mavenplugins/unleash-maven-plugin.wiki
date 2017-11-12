@@ -93,3 +93,10 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.7.1
 * [#90](https://github.com/shillner/unleash-maven-plugin/issues/90): Could not handle missing user or global settings files correctly.
+
+### 2.7.2
+* Added version information to the serialized release metadata. In case of multimodule projects only the reactor project's version is used.
+
+### 2.7.3
+* [#91](https://github.com/shillner/unleash-maven-plugin/issues/91): Preserving original SCM connection strings as they were specified in the POM.
+* [#96](https://github.com/shillner/unleash-maven-plugin/issues/96): Promoting some more exception causes to help tracing issues.
