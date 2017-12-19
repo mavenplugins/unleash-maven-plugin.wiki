@@ -100,3 +100,6 @@ New major release due to an a break in the SCM provider API. Providers are now i
 ### 2.7.3
 * [#91](https://github.com/shillner/unleash-maven-plugin/issues/91): Preserving original SCM connection strings as they were specified in the POM.
 * [#96](https://github.com/shillner/unleash-maven-plugin/issues/96): Promoting some more exception causes to help tracing issues.
+
+### 2.7.4
+* [#98](https://github.com/shillner/unleash-maven-plugin/issues/98): Fixed an issue with POM-less Eclipse Tycho build setups.
