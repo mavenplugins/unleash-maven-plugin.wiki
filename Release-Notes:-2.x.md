@@ -103,3 +103,12 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 ### 2.7.4
 * [#98](https://github.com/shillner/unleash-maven-plugin/issues/98): Fixed an issue with POM-less Eclipse Tycho build setups.
+
+
+2.8.0
+=====
+* [#84](https://github.com/shillner/unleash-maven-plugin/pull/84): Resolution and update of reactor-internal dependencies.
+* [#98](https://github.com/shillner/unleash-maven-plugin/issues/98): Support for POM-less Maven Tycho builds.
+* [#100](https://github.com/shillner/unleash-maven-plugin/pull/100): Added a `isUnleashBuild` with value `true` as a property as well as an environment variable to the actual release build execution.
+* [#101](https://github.com/shillner/unleash-maven-plugin/pull/101): Replacement of properties in deployment repository URLs.
+* Some other smaller bug fixes.
