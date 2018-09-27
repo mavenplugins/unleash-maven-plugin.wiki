@@ -112,3 +112,8 @@ New major release due to an a break in the SCM provider API. Providers are now i
 * [#100](https://github.com/shillner/unleash-maven-plugin/pull/100): Added a `isUnleashBuild` with value `true` as a property as well as an environment variable to the actual release build execution.
 * [#101](https://github.com/shillner/unleash-maven-plugin/pull/101): Replacement of properties in deployment repository URLs.
 * Some other smaller bug fixes.
+
+
+2.9.0
+=====
+* [#106](https://github.com/shillner/unleash-maven-plugin/pull/106): The deployment step now provides the possibility to add additional deployment repositories. All project artifacts are deployed to the release repository of the project as well as the repositories specified in the configuration of the plugin. This mechanism works similar as the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
