@@ -141,6 +141,7 @@ Optional Parameters
 -------------------
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
+| [additionalDeploymentRepositories](#additionaldeploymentrepositories) | `Set<Repository>` | | A set of remote repositories used as additional deployment repositories. |
 | [developmentVersion](#developmentversion) | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [goals](#goals) | `List<String>` | `clean,verify` | The goals used during the actual release build. |
 | [preserveFixedModuleVersions](#preservefixedmoduleversions)| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
@@ -157,6 +158,28 @@ Optional Parameters
 | [scmUsername](#scmusername) | `String` | | The username for modifying SCM access when using username/password authentication. |
 | [scmUsernameEnvVar](#scmusernameenvvar) | `String` | | The name of an environment variable to retrieve the SCM username from. |
 | [versionUpgradeStrategy](#versionupgradestrategy) | `Enum` | `DEFAULT` | Sets the strategy for development version upgrading. |
+
+### additionalDeploymentRepositories
+This parameter can be used to specify a set of repositories that are used as additional deployment repositories of the release build.
+
+**Type:** `java.util.Set<com.itemis.maven.plugins.unleash.util.Repository>`  
+**Default Value:**   
+**User Property:**   
+**Valid Since:** `2.9.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("additionalDeployemntRepositories")
+private Set<Repository> additionalDeployemntRepositories;
+```
+
+The Repository type provides the following parameters:
+
+| Name | Type | Default Value | Description |
+|------|:----:|:-------------:|-------------|
+| id | `String` | | The id of the repository that is used to query the authentication data from the corresponding server definition of the Maven settings used for the build. |
+| url | `String` | | The url of the repository which must be enabled for release artifacts. |
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
