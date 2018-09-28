@@ -121,3 +121,7 @@ New major release due to an a break in the SCM provider API. Providers are now i
 ### 2.9.1
 **Attention:** 2.9.0 is not available through Maven Central!
 Due to a failure in the release process version 2.9.0 is not publicly available. Please use 2.9.1 instead.
+
+### 2.9.2
+* [#107](https://github.com/shillner/unleash-maven-plugin/pull/107): The plugin now supports the usage of system properties to specify the additional deployment repositories. Please refer to the [documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#additionaldeploymentrepositories) for more information.
+This feature has been adopted from the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
