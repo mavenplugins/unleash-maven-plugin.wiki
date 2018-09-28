@@ -117,3 +117,7 @@ New major release due to an a break in the SCM provider API. Providers are now i
 2.9.0
 =====
 * [#106](https://github.com/shillner/unleash-maven-plugin/pull/106): The deployment step now provides the possibility to add additional deployment repositories. All project artifacts are deployed to the release repository of the project as well as the repositories specified in the configuration of the plugin. This mechanism works similar as the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
+
+### 2.9.1
+**Attention:** 2.9.0 is not available through Maven Central!
+Due to a failure in the release process version 2.9.0 is not publicly available. Please use 2.9.1 instead.
