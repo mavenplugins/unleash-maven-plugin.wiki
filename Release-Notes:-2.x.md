@@ -125,3 +125,6 @@ Due to a failure in the release process version 2.9.0 is not publicly available.
 ### 2.9.2
 * [#107](https://github.com/shillner/unleash-maven-plugin/pull/107): The plugin now supports the usage of system properties to specify the additional deployment repositories. Please refer to the [documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#additionaldeploymentrepositories) for more information.
 This feature has been adopted from the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
+
+### 2.9.3
+* [#109](https://github.com/shillner/unleash-maven-plugin/pull/109): Fixed a NullPointerException and enabled the usage of boolean system properties as release args without assigning them explicitly the value true. You can now pass `-Dunleash.releaseArgs="property"` instead of `-Dunleash.releaseArgs="property=value"`. It is now also possible to pass `-e, -x, --errors, --debug` through the release args.
