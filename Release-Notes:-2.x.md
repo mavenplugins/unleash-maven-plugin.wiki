@@ -4,8 +4,8 @@ New major release due to an a break in the SCM provider API. Providers are now i
 * [#31](https://github.com/shillner/unleash-maven-plugin/issues/31): The build step that performs the actual release build got a fix that it now can use the configured global and user settings.
 * [#32](https://github.com/shillner/unleash-maven-plugin/issues/32): Reworked the parameter resolution for tag name patterns and the base plugin also applies this strategy now for processing step execution context data. It is now possible to use any variable reference in those parameters that is supported by maven. Format is `@{...}` instead of `${...}`.
 * [#36](https://github.com/shillner/unleash-maven-plugin/issues/36): Basic support for SSH-based SCM connectors. Public key authentication is supported throug the passphrase parameter. The corresponding SCM provider implementations must implement SSH support. This is the current status:
-  * [unleash-scm-provider-svn](https://github.com/shillner/unleash-scm-provider-svn) (2.0.0): There is currently no support for SSH-based connections!
-  * [unleash-scm-provider-git](https://github.com/shillner/unleash-scm-provider-git) (2.0.0): Supports SSH-based connections in the following ways
+  * [unleash-scm-provider-svn](https://github.com/mavenplugins/unleash-scm-provider-svn) (2.0.0): There is currently no support for SSH-based connections!
+  * [unleash-scm-provider-git](https://github.com/mavenplugins/unleash-scm-provider-git) (2.0.0): Supports SSH-based connections in the following ways
     * On Unix-based systems SSH Agents are supported.
     * On Windows the usage of Pageant is supported.
     * If the passphrase parameter of the Mojo is set, the specified passphrase has precedence over the usage of the agent.
@@ -87,9 +87,9 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 2.7.0
 =====
-* [#78](https://github.com/shillner/unleash-maven-plugin/issues/78): Introduces a new parameter which makes the release goals configurable. Please see the [parameter documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#goals) for more information.
+* [#78](https://github.com/shillner/unleash-maven-plugin/issues/78): Introduces a new parameter which makes the release goals configurable. Please see the [parameter documentation](https://github.com/mavenplugins/unleash-maven-plugin/wiki/unleash%3Aperform#goals) for more information.
 * [#83](https://github.com/shillner/unleash-maven-plugin/issues/83): A smaller fix which consistently appends a new line to the end of the POM files.
-* [#89](https://github.com/shillner/unleash-maven-plugin/issues/89): Adds a serialization feature for the internal release metadata. Please see the [goal documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#release-metadata) for more information.
+* [#89](https://github.com/shillner/unleash-maven-plugin/issues/89): Adds a serialization feature for the internal release metadata. Please see the [goal documentation](https://github.com/mavenplugins/unleash-maven-plugin/wiki/unleash%3Aperform#release-metadata) for more information.
 
 ### 2.7.1
 * [#90](https://github.com/shillner/unleash-maven-plugin/issues/90): Could not handle missing user or global settings files correctly.
@@ -116,15 +116,15 @@ New major release due to an a break in the SCM provider API. Providers are now i
 
 2.9.0
 =====
-* [#106](https://github.com/shillner/unleash-maven-plugin/pull/106): The deployment step now provides the possibility to add additional deployment repositories. All project artifacts are deployed to the release repository of the project as well as the repositories specified in the configuration of the plugin. This mechanism works similar as the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
+* [#106](https://github.com/shillner/unleash-maven-plugin/pull/106): The deployment step now provides the possibility to add additional deployment repositories. All project artifacts are deployed to the release repository of the project as well as the repositories specified in the configuration of the plugin. This mechanism works similar as the [multi-deployment-maven-plugin](https://github.com/mavenplugins/multi-deployment-maven-plugin).
 
 ### 2.9.1
 **Attention:** 2.9.0 is not available through Maven Central!
 Due to a failure in the release process version 2.9.0 is not publicly available. Please use 2.9.1 instead.
 
 ### 2.9.2
-* [#107](https://github.com/shillner/unleash-maven-plugin/pull/107): The plugin now supports the usage of system properties to specify the additional deployment repositories. Please refer to the [documentation](https://github.com/shillner/unleash-maven-plugin/wiki/unleash%3Aperform#additionaldeploymentrepositories) for more information.
-This feature has been adopted from the [multi-deployment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin).
+* [#107](https://github.com/shillner/unleash-maven-plugin/pull/107): The plugin now supports the usage of system properties to specify the additional deployment repositories. Please refer to the [documentation](https://github.com/mavenplugins/unleash-maven-plugin/wiki/unleash%3Aperform#additionaldeploymentrepositories) for more information.
+This feature has been adopted from the [multi-deployment-maven-plugin](https://github.com/mavenplugins/multi-deployment-maven-plugin).
 
 ### 2.9.3
 * [#109](https://github.com/shillner/unleash-maven-plugin/pull/109): Fixed a NullPointerException and enabled the usage of boolean system properties as release args without assigning them explicitly the value true. You can now pass `-Dunleash.releaseArgs="property"` instead of `-Dunleash.releaseArgs="property=value"`. It is now also possible to pass `-e, -x, --errors, --debug` through the release args.
