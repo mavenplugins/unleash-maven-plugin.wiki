@@ -7,7 +7,7 @@ Description
 -----------
 Performs a Maven release build from your current working copy with special version updates using Eclipse Tycho features. This release can be seen as an atomic operation that will be rolled back in case of an error. There is no need to call any other goals to prepare the project for the release or cleanup the project afterwards.
 
-In contrast to [unleash:perform](https://github.com/shillner/unleash-maven-plugin/wiki/unleash:perform) this goal uses Eclipse Tycho upgrade versions consistently in all project configuration files such as POMs, MANIFESTs or feature descriptors. An advantage to directly using the [tycho-versions-plugin](https://eclipse.org/tycho/sitedocs/tycho-release/tycho-versions-plugin/plugin-info.html) is its direct integration into the release workflow as well as the opportunity to set module versions independently from the global reactor version.
+In contrast to [unleash:perform](https://github.com/mavenplugins/unleash-maven-plugin/wiki/unleash:perform) this goal uses Eclipse Tycho upgrade versions consistently in all project configuration files such as POMs, MANIFESTs or feature descriptors. An advantage to directly using the [tycho-versions-plugin](https://eclipse.org/tycho/sitedocs/tycho-release/tycho-versions-plugin/plugin-info.html) is its direct integration into the release workflow as well as the opportunity to set module versions independently from the global reactor version.
 
 
 Attributes
@@ -21,7 +21,7 @@ Attributes
 
 Default Workflow
 ----------------
-As this plugin builds on the workflow-based processing model provided by the library [Maven CDI Plugin Utils](https://github.com/shillner/maven-cdi-plugin-utils) each Mojo implements its Goal by providing a default workflow for the orchestration of the involved processing Steps. Below is the default workflow for the Goal named unleash:perform-tycho.
+As this plugin builds on the workflow-based processing model provided by the library [Maven CDI Plugin Utils](https://github.com/mavenplugins/maven-cdi-plugin-utils) each Mojo implements its Goal by providing a default workflow for the orchestration of the involved processing Steps. Below is the default workflow for the Goal named unleash:perform-tycho.
 
 ```
 storeScmRevision
@@ -183,7 +183,7 @@ The Repository type provides the following parameters:
 
 #### Usage of system properties for release repository specification
 
-The unleash-maven-plugin adopts the system property mechanism of the [multi-deploment-maven-plugin](https://github.com/shillner/multi-deployment-maven-plugin) starting at version 2.9.2 and is thus capable of parsing the additional release repositories from the system properties as they are used by the multi-deploy plugin.
+The unleash-maven-plugin adopts the system property mechanism of the [multi-deploment-maven-plugin](https://github.com/mavenplugins/multi-deployment-maven-plugin) starting at version 2.9.2 and is thus capable of parsing the additional release repositories from the system properties as they are used by the multi-deploy plugin.
 This means that it is now possible to specify the additional release repositories as a mixture of the static plugin configuration and a set of repositories specified through system properties. The format of the property definitions is similar to the multi-deployment-maven-plugin's properties which is:
 
 Each repository has to be specified in its own system property where the key has to start with `multiDeploy.repo` followed by a unique suffix per repository. The value of that property contains a comma-separated list of key-value pairs describing the repository's properties (id, url, snapshots, releases).
