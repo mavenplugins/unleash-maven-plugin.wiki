@@ -67,12 +67,12 @@ One of the core features of this plugin is to provide maximum flexibility by let
 mvn unleash:perform -Dworkflow=[path_to_your_workflow_file]
 ```
 
-Before overriding the workflow it would be useful to know about the default workflow and processing steps that are available for use. More info on that is available here: [Maven CDI Utils](https://github.com/shillner/maven-maven-cdi-plugin-utils/wiki)
+Before overriding the workflow it would be useful to know about the default workflow and processing steps that are available for use. More info on that is available here: [Maven CDI Utils](https://github.com/mavenplugins/maven-maven-cdi-plugin-utils/wiki)
 
 But in short, printing the default workflow of the goal can be requested by calling `mvn unleash:perform -DprintWorkflow` while printing a table with all processing steps available on classpath can be requested by calling `mvn unleash:perform -DprintSteps`
 
 ### Adding Custom Processing Steps
-Changing the default workflow by reorganizing the available processing steps or leaving out some of them is just one way to adapt the goal to your needs. Another one is to add further functionality that is shipped as different libraries or implemented by yourself. You can achieve this by adding the appropriate library to the plugin classpath (plugin dependency) and include steps provided by this library in your workflow. The library [CDI Plugin Hooks](https://github.com/shillner/maven-cdi-plugin-hooks) provides some common processing step implementations, f.i. to execute shell commands, invoke maven goals or fire HTTP requests. This one is also used in the example below:
+Changing the default workflow by reorganizing the available processing steps or leaving out some of them is just one way to adapt the goal to your needs. Another one is to add further functionality that is shipped as different libraries or implemented by yourself. You can achieve this by adding the appropriate library to the plugin classpath (plugin dependency) and include steps provided by this library in your workflow. The library [CDI Plugin Hooks](https://github.com/mavenplugins/maven-cdi-plugin-hooks) provides some common processing step implementations, f.i. to execute shell commands, invoke maven goals or fire HTTP requests. This one is also used in the example below:
 
 ```xml
 <project>
