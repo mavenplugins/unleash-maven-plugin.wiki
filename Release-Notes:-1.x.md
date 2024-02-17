@@ -1,6 +1,6 @@
 1.0.0
 =====
-The first major release building on the [Maven CDI Plugin Utils library](https://github.com/shillner/maven-cdi-plugin-utils) which provides stuff like CDI-based dependency injection and workflow processing.
+The first major release building on the [Maven CDI Plugin Utils library](https://github.com/mavenplugins/maven-cdi-plugin-utils) which provides stuff like CDI-based dependency injection and workflow processing.
 
 This release provides the main release feature which is encapsuled in goal [[unleash:perform|unleash:perform]].
 
