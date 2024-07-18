@@ -21,7 +21,7 @@ Before you can build releases with the unleash-maven-plugin some things must be 
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.0.1</version>
+          <version>3.0.3</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
