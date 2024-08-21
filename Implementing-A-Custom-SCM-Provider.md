@@ -1,6 +1,6 @@
 The plugin doesn't come with any SCM provider implementations but such implementations can simply be added to the plugin by adding them to the plugin's classpath which means adding them to the plugin dependencies. Basic SCM implementations are f.i. the [SVN Provider](https://github.com/mavenplugins/unleash-scm-provider-svn) or the [Git Provider](https://github.com/mavenplugins/unleash-scm-provider-git).
 
-If you require a provider for an other SCM you are free to implement another provider and add it to the plugin dependencies. The implementation is basically nothing more than implementing the interface `com.itemis.maven.plugins.unleash.scm.ScmProvider` and annotating the provider class with `com.itemis.maven.plugins.unleash.scm.annotations.ScmProviderType` for indicating the id of the SCM this provider can serve.
+If you require a provider for an other SCM you are free to implement another provider and add it to the plugin dependencies. The implementation is basically nothing more than implementing the interface `io.github.mavenplugins.unleash.scm.ScmProvider` and annotating the provider class with `io.github.mavenplugins.unleash.scm.annotations.ScmProviderType` for indicating the id of the SCM this provider can serve.
 
 Assuming we'd like to implement a provider for the CVS SCM we'd have to do the following:
 
@@ -8,7 +8,7 @@ Assuming we'd like to implement a provider for the CVS SCM we'd have to do the f
 
 ```xml
 <dependency>
-  <groupId>com.itemis.maven.plugins</groupId>
+  <groupId>io.github.mavenplugins</groupId>
   <artifactId>unleash-scm-provider-api</artifactId>
   <version>1.0.0</version>
 </dependency>
@@ -17,8 +17,8 @@ Assuming we'd like to implement a provider for the CVS SCM we'd have to do the f
 * Create a class that implements the `ScmProvider` interface. Add the `ScmProviderType` annotation to your class and register it for the SCM with id `cvs`:
 
 ```java
-import com.itemis.maven.plugins.unleash.scm.ScmProvider;
-import com.itemis.maven.plugins.unleash.scm.annotations.ScmProviderType;
+import io.github.mavenplugins.unleash.scm.ScmProvider;
+import io.github.mavenplugins.unleash.scm.annotations.ScmProviderType;
 
 @ScmProviderType("cvs")
 public class ScmProviderCVS implements ScmProvider {
@@ -47,12 +47,12 @@ public class ScmProviderCVS implements ScmProvider {
     <pluginManagement>
       <plugins>
         <plugin>
-          <groupId>com.itemis.maven.plugins</groupId>
+          <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>1.0.0</version>
+          <version>3.0.3</version>
           <dependencies>
             <dependency>
-              <groupId>com.itemis.maven.plugins</groupId>
+              <groupId>io.github.mavenplugins</groupId>
               <artifactId>scm-provider-cvs</artifactId>
               <version>0.1.0</version>
             </dependency>
