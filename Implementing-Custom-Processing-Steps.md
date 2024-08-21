@@ -7,7 +7,7 @@ The Processing Step Implementation
 ```java
 package com.itemis.maven.plugins.unleash.steps.actions;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -94,9 +94,9 @@ After implementing the step you will have to build a JAR and set it as a depende
     <pluginManagement>
       <plugins>
         <plugin>
-          <groupId>com.itemis.maven.plugins</groupId>
+          <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>1.1.0</version>
+          <version>3.0.3</version>
           <dependencies>
             <dependency>
               <groupId>org.example</groupId>
