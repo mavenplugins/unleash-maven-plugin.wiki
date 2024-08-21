@@ -60,7 +60,7 @@ mvn unleash:perform
 which is the shorter form of the following command:
 
 ```
-mvn com.itemis.maven.plugins:unleash-maven-plugin:1.0.0:perform
+mvn io.github.mavenplugins:unleash-maven-plugin:3.0.3:perform
 ```
 
 This performs the default release workflow on the project which calculates the release and development versions, updates the POMs, builds the project, tags the SCM and installs and deploys the artifacts.
@@ -93,15 +93,15 @@ Changing the default workflow by reorganizing the available processing steps or 
     <pluginManagement>
       <plugins>
         <plugin>
-          <groupId>com.itemis.maven.plugins</groupId>
+          <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>1.0.0</version>
+          <version>3.0.3</version>
           <dependencies>
             <!-- scm-provider dependency -->
             <dependency>
-              <groupId>com.itemis.maven.plugins</groupId>
+              <groupId>io.github.mavenplugins</groupId>
               <artifactId>cdi-plugin-hooks</artifactId>
-              <version>0.1.1</version>
+              <version>0.2.0</version>
             </dependency>
           </dependencies>
         </plugin>
