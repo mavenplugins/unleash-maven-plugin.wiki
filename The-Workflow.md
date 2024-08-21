@@ -1,6 +1,6 @@
 Each goal of the plugin has its own default workflow which is a fixed part of the plugin. But if you need to customize the goal execution you are free to override this default workflow and specify your own one. Overriding the default workflow is f.i. described on the [[Usage Page|Usage#changing-the-workflow]] of this Wiki.
 
-Now with version 2.2.0 the workflow format has changed a bit but is fully compatible with previous versions. You can find the full documentation [here](https://github.com/shillner/maven-cdi-plugin-utils/wiki). Here is a short list of the available concepts:
+Now with version 2.2.0 the workflow format has changed a bit but is fully compatible with previous versions. You can find the full documentation [here](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki). Here is a short list of the available concepts:
 * **`# some text`:** This is a comment line.
 * **`some-step-id`:** Each line stands for a processing step execution.
 * **`parallel {`:** Opens a block of parallel step executions. Each nested line stands for a step execution. It is required to close this block with a single line containing `}` only.
