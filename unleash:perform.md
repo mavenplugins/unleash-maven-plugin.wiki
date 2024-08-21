@@ -1,6 +1,6 @@
 Full Name
 ---------
-`io.github.mavenplugins:unleash-maven-plugin:1.0.0:perform`
+`io.github.mavenplugins:unleash-maven-plugin:3.0.3:perform`
 
 
 Description
@@ -160,7 +160,7 @@ Optional Parameters
 ### additionalDeploymentRepositories
 This parameter can be used to specify a set of repositories that are used as additional deployment repositories of the release build.
 
-**Type:** `java.util.Set<io.github.mavenplugins.unleash.util.Repository>`  
+**Type:** `java.util.Set<com.itemis.maven.plugins.unleash.util.Repository>`  
 **Default Value:**   
 **User Property:**   
 **Valid Since:** `2.9.0`  
@@ -442,7 +442,7 @@ private String scmUsernameEnvVar;
 ### VersionUpgradeStrategy
 This parameter sets the strategy for the upgrade of the development version. This strategy can only be seen as a hint as it might be the case that the respective version part is not present or does not contain a numeric part that can be incremented. The determined part of the version is incremented by 1 if it exists and contains a numeric part. If the hint specifies a part that is not applicable for incrementation the fallback strategy `DEFAULT` is applied which increments the lowest possible (rightmost) part of the version.
 
-**Type:** Enum `io.github.mavenplugins.unleash.util.VersionUpgradeStrategy`  
+**Type:** Enum `com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy`  
 **Allowed values**
   * **`MAJOR`:** Increments the major part of the version which is the first one.
   * **`MINOR`:** Increments the minor part of the version which is the second one.
@@ -456,5 +456,5 @@ This parameter sets the strategy for the upgrade of the development version. Thi
 **CDI Injection:**
 ```java
 @Inject
-private io.github.mavenplugins.unleash.util.VersionUpgradeStrategy versionUpgradeStrategy;
+private com.itemis.maven.plugins.unleash.util.VersionUpgradeStrategy versionUpgradeStrategy;
 ```
