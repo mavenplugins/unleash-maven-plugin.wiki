@@ -20,14 +20,14 @@ Project Requirements
     <pluginManagement>
       <plugins>
         <plugin>
-          <groupId>com.itemis.maven.plugins</groupId>
+          <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>1.0.0</version>
+          <version>3.0.3</version>
           <dependencies>
             <dependency>
-              <groupId>com.itemis.maven.plugins</groupId>
+              <groupId>io.github.mavenplugins</groupId>
               <artifactId>unleash-scm-provider-git</artifactId>
-              <version>1.0.0</version>
+              <version>3.0.1</version>
             </dependency>
           </dependencies>
         </plugin>
