@@ -15,3 +15,4 @@
 ### 7. Release Notes
   * [[1.x|Release-Notes:-1.x]]
   * [[2.x|Release-Notes:-2.x]]
+  * [3+](https://github.com/mavenplugins/unleash-maven-plugin/releases)
