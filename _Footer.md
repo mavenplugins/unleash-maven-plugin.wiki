@@ -1,1 +1,1 @@
-&copy; 2016 [itemis AG](https://www.itemis.com/), &copy; 2024 [mavenplugins](https://github.com/mavenplugins/)
+&copy; 2024 [mavenplugins](https://github.com/mavenplugins/), &copy; 2016 [itemis AG](https://www.itemis.com/)

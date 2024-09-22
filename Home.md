@@ -7,3 +7,7 @@ Available Goals
   Performs the Maven release from your working copy. No further preparation or cleanup is necessary. Automatically rolls back failed releases.
 * **[[unleash:perform-tycho|unleash_perform-tycho]]**  
   Performs the Maven release from your working copy with special version updates using Eclipse Tycho features. No further preparation or cleanup is necessary. Automatically rolls back failed releases.
+* **[[unleash:releaseVersion|unleash_releaseVersion]]** - :new: since **3.1.0**  
+  Print the release version calculated for this project by `MavenVersionUtil.calculateReleaseVersion(String currentVersion)`
+* **[[unleash:nextSnapshotVersion|unleash_nextSnapshotVersion]]** - :new: since **3.1.0**  
+  Print the next development version calculated for this project by `MavenVersionUtil.calculateNextSnapshotVersion(String currentVersion, VersionUpgradeStrategy)`
