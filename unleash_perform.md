@@ -447,6 +447,11 @@ This parameter sets the strategy for the upgrade of the development version. Thi
   * **`MAJOR`:** Increments the major part of the version which is the first one.
   * **`MINOR`:** Increments the minor part of the version which is the second one.
   * **`INCREMENTAL`:** Increments the incremental part of the version which is the third one.
+  * **`BUILD`:** Increments the build part of the version which is the fourth one. - since `3.2.0`
+  * **`PART_5`:** Increments the build part of the version which is the fifth one. - since `3.2.0`
+  * **`PART_6`:** Increments the build part of the version which is the sixth one. - since `3.2.0`
+  * **`PART_7`:** Increments the build part of the version which is the seventh one. - since `3.2.0`
+  * **`PART_8`:** Increments the build part of the version which is the eighth one. - since `3.2.0`
   * **`DEFAULT`:** Increments the lowest possible part of the version which is the rightmost one.
 
 **Default Value:** `DEFAULT`  
