@@ -22,12 +22,12 @@ Project Requirements
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.0.3</version>
+          <version>3.2.1</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
               <artifactId>unleash-scm-provider-git</artifactId>
-              <version>3.0.1</version>
+              <version>3.3.0</version>
             </dependency>
           </dependencies>
         </plugin>

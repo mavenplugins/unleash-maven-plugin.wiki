@@ -10,7 +10,7 @@ Assuming we'd like to implement a provider for the CVS SCM we'd have to do the f
 <dependency>
   <groupId>io.github.mavenplugins</groupId>
   <artifactId>unleash-scm-provider-api</artifactId>
-  <version>3.0.3</version>
+  <version>3.2.1</version>
 </dependency>
 ```
 
@@ -49,7 +49,7 @@ public class ScmProviderCVS implements ScmProvider {
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.0.3</version>
+          <version>3.2.1</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>

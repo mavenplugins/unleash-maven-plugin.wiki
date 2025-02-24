@@ -1,6 +1,6 @@
 Full Name
 ---------
-`io.github.mavenplugins:unleash-maven-plugin:3.0.3:perform-tycho`
+`io.github.mavenplugins:unleash-maven-plugin:3.2.1:perform-tycho`
 
 
 Description

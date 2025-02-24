@@ -21,24 +21,24 @@ Before you can build releases with the unleash-maven-plugin some things must be 
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.0.3</version>
+          <version>3.2.1</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
               <artifactId>unleash-scm-provider-git</artifactId>
-              <version>3.0.1</version>
+              <version>3.3.0</version>
             </dependency>
             <!-- Optional: add cdi-plugin-hooks, if needed -->
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
               <artifactId>cdi-plugin-hooks</artifactId>
-              <version>0.2.0</version>
+              <version>0.2.1</version>
             </dependency>
             <!-- Optional: if svn SCM configs are to be supported: -->
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
               <artifactId>unleash-scm-provider-svn</artifactId>
-              <version>3.0.1</version>
+              <version>3.0.2</version>
             </dependency>
           </dependencies>
         </plugin>
@@ -60,7 +60,7 @@ mvn unleash:perform
 which is the shorter form of the following command:
 
 ```
-mvn io.github.mavenplugins:unleash-maven-plugin:3.0.3:perform
+mvn io.github.mavenplugins:unleash-maven-plugin:3.2.1:perform
 ```
 
 This performs the default release workflow on the project which calculates the release and development versions, updates the POMs, builds the project, tags the SCM and installs and deploys the artifacts.
@@ -95,13 +95,13 @@ Changing the default workflow by reorganizing the available processing steps or 
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.0.3</version>
+          <version>3.2.1</version>
           <dependencies>
             <!-- scm-provider dependency -->
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
               <artifactId>cdi-plugin-hooks</artifactId>
-              <version>0.2.0</version>
+              <version>0.2.1</version>
             </dependency>
           </dependencies>
         </plugin>
