@@ -1,6 +1,6 @@
 Full Name
 ---------
-`io.github.mavenplugins:unleash-maven-plugin:3.2.1:perform-tycho`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.0:perform-tycho`
 
 
 Description
@@ -142,6 +142,9 @@ Optional Parameters
 | Name | Type | Default Value | Description |
 |------|:----:|:-------------:|-------------|
 | [additionalDeploymentRepositories](#additionaldeploymentrepositories) | `Set<Repository>` | | A set of remote repositories used as additional deployment repositories. |
+| [altDeploymentRepository](#altdeploymentrepository) | `String` | | Specifies an alternative repository to which the project artifacts should be deployed (other than those specified in `<distributionManagement>`). Identical to<br>`maven-deploy-plugin` [altDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altdeploymentrepository) |
+| [altReleaseDeploymentRepository](#altreleasedeploymentrepository) | `String` | | The alternative repository to use when the project has a final version. Identical to<br>`maven-deploy-plugin` [altReleaseDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altReleaseDeploymentRepository) |
+| [altSnapshotDeploymentRepository](#altsnapshotdeploymentrepository) | `String` | | The alternative repository to use when the project has a snapshot version. Identical to<br>`maven-deploy-plugin` [altSnapshotDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altSnapshotDeploymentRepository) |
 | [developmentVersion](#developmentversion) | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [goals](#goals) | `List<String>` | `clean,verify` | The goals used during the actual release build. |
 | [preserveFixedModuleVersions](#preservefixedmoduleversions)| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
@@ -191,6 +194,58 @@ Each repository has to be specified in its own system property where the key has
 **Sample Usage:**
 
     mvn unleash:perform -DmultiDeploy.repo1="id=nexus2,url=http://localhost:8082/nexus/content/repositories/snapshots/,releases=false" -DmultiDeploy.repo2="id=nexus3,url=http://localhost:8083/nexus/content/repositories/releases/,snapshots=false"
+
+### altDeploymentRepository
+Specifies an alternative repository to which the project artifacts should be deployed (other than those specified in `<distributionManagement>`).<br>
+Format: `id::url`<br>
+- **id**  
+  The id can be used to pick up the correct credentials from the settings.xml 
+- **url**  
+  The location of the repository  
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `altDeploymentRepository`  
+**Valid Since:** `3.3.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("altDeploymentRepository")
+private String altDeploymentRepository;
+```
+
+### altReleaseDeploymentRepository
+The alternative repository to use when the project has a final version.<br>
+**See also:** [altDeploymentRepository](#altdeploymentrepository)<br>
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `altReleaseDeploymentRepository`  
+**Valid Since:** `3.3.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("altReleaseDeploymentRepository")
+private String altReleaseDeploymentRepository;
+```
+
+### altSnapshotDeploymentRepository
+The alternative repository to use when the project has a snapshot version.<br>
+**See also:** [altDeploymentRepository](#altdeploymentrepository)<br>
+
+**Type:** `java.lang.String`  
+**Default Value:**   
+**User Property:** `altSnapshotDeploymentRepository`  
+**Valid Since:** `3.3.0`  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("altSnapshotDeploymentRepository")
+private String altSnapshotDeploymentRepository;
+```
 
 ### developmentVersion
 This parameter can be used to assign a single version for the next development cycle to all modules of a multi-module project. This development version is typically a SNAPSHOT version and will be committed to the active branch from which the sources have been checked out.
@@ -366,6 +421,8 @@ This parameter has its main application on Jenkins CI server when using SSH-base
 
 The parameter can be used to pass your private key (plain text) to the goal for SSH authentication. The key is then passed to the SCM provider. This parameter actually specifies the name of an environment variable that contains the private key.
 
+👉 Since `unleash-scm-provider-git` version `3.3.0` the private key can be configured as a file reference if the `scmSshPrivateKeyEnvVar` content is of format `file:<filename of the private key file>`.
+
 **Type:** `java.lang.String`  
 **Default Value:**   
 **User Property:** `unleash.scmSshPrivateKeyEnvVar`  
@@ -375,7 +432,7 @@ The parameter can be used to pass your private key (plain text) to the goal for 
 ```java
 @Inject
 @Named("scmSshPrivateKeyEnvVar")
-private String scmSshPassphrase;
+private String scmSshPrivateKeyEnvVar;
 ```
 
 ### scmSshPassphrase
@@ -407,7 +464,7 @@ Instead of using the `scmSshPassphrase` parameter and passing the passphrase as 
 ```java
 @Inject
 @Named("scmSshPassphraseEnvVar")
-private String scmSshPassphrase;
+private String scmSshPassphraseEnvVar;
 ```
 
 ### scmUsername
