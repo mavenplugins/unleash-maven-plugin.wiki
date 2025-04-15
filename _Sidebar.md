@@ -1,9 +1,9 @@
 # [Home](https://github.com/mavenplugins/unleash-maven-plugin/wiki)
 ### 1. Goals
-  * [[unleash:perform|unleash_perform]]
-  * [[unleash:perform-tycho|unleash_perform-tycho]]
-  * [[unleash:releaseVersion|unleash_releaseVersion]] :new: since 3.1.0
-  * [[unleash:nextSnapshotVersion|unleash_nextSnapshotVersion]] :new: since 3.1.0
+  * [[unleash:perform|unleash-perform-goals#unleashperform]]
+  * [[unleash:perform-tycho|unleash-perform-goals#unleashperform-tycho]]
+  * [[unleash:releaseVersion|unleash-releaseVersion]] :new: since 3.1.0
+  * [[unleash:nextSnapshotVersion|unleash-nextSnapshotVersion]] :new: since 3.1.0
 ### 2. [[Available Processing Steps Explained|Available-Processing-Steps-Explained]]
 ### 3. [[Usage|Usage]]
 ### 4. [[The Workflow|The-Workflow]]

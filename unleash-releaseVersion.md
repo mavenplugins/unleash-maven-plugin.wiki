@@ -1,15 +1,12 @@
-Full Name
----------
-`io.github.mavenplugins:unleash-maven-plugin:3.1.0:releaseVersion`
+# unleash:releaseVersion
 
+### Full Name
+`io.github.mavenplugins:unleash-maven-plugin:3.3.0:releaseVersion`
 
-Description
------------
+### Description
 Print the release version calculated for this project by `MavenVersionUtil.calculateReleaseVersion(String currentVersion)`
 
-
-Attributes
-----------
+### Attributes
 * Is able to work in batch mode.
 * Available since version: `3.1.0`
 

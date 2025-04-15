@@ -5,7 +5,7 @@ A key concept not only of this plugin but rather of the base library ([Maven CDI
 
 Printing The Default Workflow
 -----------------------------
-In order to extend the default workflow it is necessary to know it. It is possible to [print the default workflow](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow) for each goal which can be done with the following command for the [perform|unleash_perform] goal:
+In order to extend the default workflow it is necessary to know it. It is possible to [print the default workflow](https://github.com/mavenplugins/maven-cdi-plugin-utils/wiki/The-Workflow-Format#printing-the-default-workflow) for each goal which can be done with the following command for the [[perform|unleash-perform-goals#unleashperform]] goal:
 
 `mvn unleash:perform -DprintWorkflow`
 

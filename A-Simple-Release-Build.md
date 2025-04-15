@@ -2,7 +2,7 @@ A simple release build can be performed by calling the following command on a pr
 
 `mvn unleash:perform`
 
-This will trigger the goal [[perform|unleash_perform]] of the unleash-maven-plugin which processes its underlying workflow step by step until the release artifacts are installed locally and deployed to the configured remote repository.
+This will trigger the goal [[perform|unleash-perform-goals#unleashperform]] of the unleash-maven-plugin which processes its underlying workflow step by step until the release artifacts are installed locally and deployed to the configured remote repository.
 
 Project Requirements
 --------------------
@@ -22,7 +22,7 @@ Project Requirements
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.2.1</version>
+          <version>3.3.0</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
