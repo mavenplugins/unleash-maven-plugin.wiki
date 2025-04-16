@@ -177,8 +177,12 @@ private String tagNamePattern;
 | [altDeploymentRepository](#altdeploymentrepository) | `String` | | Specifies an alternative repository to which the project artifacts should be deployed (other than those specified in `<distributionManagement>`). Identical to<br>`maven-deploy-plugin` [altDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altdeploymentrepository) |
 | [altReleaseDeploymentRepository](#altreleasedeploymentrepository) | `String` | | The alternative repository to use when the project has a final version. Identical to<br>`maven-deploy-plugin` [altReleaseDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altReleaseDeploymentRepository) |
 | [altSnapshotDeploymentRepository](#altsnapshotdeploymentrepository) | `String` | | The alternative repository to use when the project has a snapshot version. Identical to<br>`maven-deploy-plugin` [altSnapshotDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altSnapshotDeploymentRepository) |
+| [artifactSpyPluginArtifactId](#artifactspypluginartifactid) | `String` | `artifact-spy-plugin` | The `artifactId` of the `artifact-spy-plugin` to be used. |
+| [artifactSpyPluginGroupId](#artifactspyplugingroupid) | `String` | `io.github.mavenplugins` | The `groupId` of the `artifact-spy-plugin` to be used. |
+| [artifactSpyPluginVersion](#artifactspypluginversion) | `String` | `1.1.0` | The `version` of the `artifact-spy-plugin` to be used. |
 | [developmentVersion](#developmentversion) | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [goals](#goals) | `List<String>` | `clean,verify` | The goals used during the actual release build. |
+| [isDeployDryRun](#isdeploydryrun) | `boolean` | `false` | Skip actual deployment to remote repositories. Log the intended deployment details on warn level instead. |
 | [preserveFixedModuleVersions](#preservefixedmoduleversions)| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
 | [profiles](#profiles)| `List<String>` | | The profiles that shall be activated during release build. |
 | [releaseArgs](#releaseargs) | `List<String>` | | Additional arguments to be passed to the release build. |
@@ -238,7 +242,7 @@ Format: `id::url`<br>
 **Type:** `java.lang.String`  
 **Default Value:**   
 **User Property:** `altDeploymentRepository`  
-**Valid Since:** `3.3.0`  
+**Valid Since:** `3.3.0` :new:  
 **Valid Until:**   
 **CDI Injection:**
 ```java
@@ -254,7 +258,7 @@ The alternative repository to use when the project has a final version.<br>
 **Type:** `java.lang.String`  
 **Default Value:**   
 **User Property:** `altReleaseDeploymentRepository`  
-**Valid Since:** `3.3.0`  
+**Valid Since:** `3.3.0` :new:  
 **Valid Until:**   
 **CDI Injection:**
 ```java
@@ -270,13 +274,58 @@ The alternative repository to use when the project has a snapshot version.<br>
 **Type:** `java.lang.String`  
 **Default Value:**   
 **User Property:** `altSnapshotDeploymentRepository`  
-**Valid Since:** `3.3.0`  
+**Valid Since:** `3.3.0` :new:  
 **Valid Until:**   
 **CDI Injection:**
 ```java
 @Inject
 @Named("altSnapshotDeploymentRepository")
 private String altSnapshotDeploymentRepository;
+```
+
+### artifactSpyPluginArtifactId
+The `artifactId` of the `artifact-spy-plugin` to be used.<br>
+
+**Type:** `java.lang.String`  
+**Default Value:** `artifact-spy-plugin`   
+**User Property:** `unleash.artifactSpyPluginArtifactId`  
+**Valid Since:** `3.3.0` :new:  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("artifactSpyPluginArtifactId")
+private String artifactSpyPluginArtifactId;
+```
+
+### artifactSpyPluginGroupId
+The `groupId` of the `artifact-spy-plugin` to be used.<br>
+
+**Type:** `java.lang.String`  
+**Default Value:** `io.github.mavenplugins`   
+**User Property:** `unleash.artifactSpyPluginGroupId`  
+**Valid Since:** `3.3.0` :new:  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("artifactSpyPluginGroupId")
+private String artifactSpyPluginGroupId;
+```
+
+### artifactSpyPluginVersion
+The `version` of the `artifact-spy-plugin` to be used.<br>
+
+**Type:** `java.lang.String`  
+**Default Value:** `1.1.0`   
+**User Property:** `unleash.artifactSpyPluginVersion`  
+**Valid Since:** `3.3.0` :new:  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("artifactSpyPluginVersion")
+private String artifactSpyPluginVersion;
 ```
 
 ### developmentVersion
@@ -308,6 +357,23 @@ This parameter is used to specify the Maven goals that are used during the actua
 @Inject
 @Named("releaseGoals")
 private List<String> goals;
+```
+
+### isDeployDryRun
+This parameter is intended to be used for e2e testing. It affects workflow step `deployArtifacts`.<br>
+👉 In combination with the `exitWithRollbackNoError` workflow step at the end of a workflow e2e testing can be established without irreversible uploads to deployment repositories.<br>
+:exclamation: It does NOT affect the standard Maven `maven-deploy-plugin` - if that is used in a workflow :exclamation:
+
+**Type:** `boolean`  
+**Default Value:** `false`  
+**User Property:** `unleash.isDeployDryRun`  
+**Valid Since:** `3.3.0` :new:  
+**Valid Until:**   
+**CDI Injection:**
+```java
+@Inject
+@Named("isDeployDryRun")
+private boolean isDeployDryRun;
 ```
 
 ### preserveFixedModuleVersions
