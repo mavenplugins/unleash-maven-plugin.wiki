@@ -1,6 +1,6 @@
 Full Name
 ---------
-`io.github.mavenplugins:unleash-maven-plugin:3.3.1:perform`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.2:perform`
 
 
 Description
@@ -142,7 +142,6 @@ Optional Parameters
 | [additionalDeploymentRepositories](#additionaldeploymentrepositories) | `Set<Repository>` | | A set of remote repositories used as additional deployment repositories. |
 | [altDeploymentRepository](#altdeploymentrepository) | `String` | | Specifies an alternative repository to which the project artifacts should be deployed (other than those specified in `<distributionManagement>`). Identical to<br>`maven-deploy-plugin` [altDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altdeploymentrepository) |
 | [altReleaseDeploymentRepository](#altreleasedeploymentrepository) | `String` | | The alternative repository to use when the project has a final version. Identical to<br>`maven-deploy-plugin` [altReleaseDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altReleaseDeploymentRepository) |
-| [altSnapshotDeploymentRepository](#altsnapshotdeploymentrepository) | `String` | | The alternative repository to use when the project has a snapshot version. Identical to<br>`maven-deploy-plugin` [altSnapshotDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altSnapshotDeploymentRepository) |
 | [developmentVersion](#developmentversion) | `String` | | The global version assigned for the preparation of the next development cycle. |
 | [goals](#goals) | `List<String>` | `clean,verify` | The goals used during the actual release build. |
 | [preserveFixedModuleVersions](#preservefixedmoduleversions)| `boolean` | `false` | Whether to exclude fixed verisons from version upgrading as well as uploading. |
@@ -227,22 +226,6 @@ The alternative repository to use when the project has a final version.<br>
 @Inject
 @Named("altReleaseDeploymentRepository")
 private String altReleaseDeploymentRepository;
-```
-
-### altSnapshotDeploymentRepository
-The alternative repository to use when the project has a snapshot version.<br>
-**See also:** [altDeploymentRepository](#altdeploymentrepository)<br>
-
-**Type:** `java.lang.String`  
-**Default Value:**   
-**User Property:** `altSnapshotDeploymentRepository`  
-**Valid Since:** `3.3.0`  
-**Valid Until:**   
-**CDI Injection:**
-```java
-@Inject
-@Named("altSnapshotDeploymentRepository")
-private String altSnapshotDeploymentRepository;
 ```
 
 ### developmentVersion

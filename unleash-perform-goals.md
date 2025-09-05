@@ -1,7 +1,7 @@
 # unleash:perform
 
 ### Full Name
-`io.github.mavenplugins:unleash-maven-plugin:3.3.1:perform`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.2:perform`
 
 ### Description
 Performs a Maven release build from your current working copy. This release can be seen as an atomic operation that will be rolled back in case of an error. There is no need to call any other goals to prepare the project for the release or cleanup the project afterwards.
@@ -176,7 +176,6 @@ private String tagNamePattern;
 | [additionalDeploymentRepositories](#additionaldeploymentrepositories) | `Set<Repository>` | | A set of remote repositories used as additional deployment repositories. |
 | [altDeploymentRepository](#altdeploymentrepository) | `String` | | Specifies an alternative repository to which the project artifacts should be deployed (other than those specified in `<distributionManagement>`). Identical to<br>`maven-deploy-plugin` [altDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altdeploymentrepository) |
 | [altReleaseDeploymentRepository](#altreleasedeploymentrepository) | `String` | | The alternative repository to use when the project has a final version. Identical to<br>`maven-deploy-plugin` [altReleaseDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altReleaseDeploymentRepository) |
-| [altSnapshotDeploymentRepository](#altsnapshotdeploymentrepository) | `String` | | The alternative repository to use when the project has a snapshot version. Identical to<br>`maven-deploy-plugin` [altSnapshotDeploymentRepository](https://maven.apache.org/plugins/maven-deploy-plugin/deploy-mojo.html#altSnapshotDeploymentRepository) |
 | [artifactSpyPluginArtifactId](#artifactspypluginartifactid) | `String` | `artifact-spy-plugin` | The `artifactId` of the `artifact-spy-plugin` to be used. |
 | [artifactSpyPluginGroupId](#artifactspyplugingroupid) | `String` | `io.github.mavenplugins` | The `groupId` of the `artifact-spy-plugin` to be used. |
 | [artifactSpyPluginVersion](#artifactspypluginversion) | `String` | `1.1.0` | The `version` of the `artifact-spy-plugin` to be used. |
@@ -265,22 +264,6 @@ The alternative repository to use when the project has a final version.<br>
 @Inject
 @Named("altReleaseDeploymentRepository")
 private String altReleaseDeploymentRepository;
-```
-
-### altSnapshotDeploymentRepository
-The alternative repository to use when the project has a snapshot version.<br>
-**See also:** [altDeploymentRepository](#altdeploymentrepository)<br>
-
-**Type:** `java.lang.String`  
-**Default Value:**   
-**User Property:** `altSnapshotDeploymentRepository`  
-**Valid Since:** `3.3.0` :new:  
-**Valid Until:**   
-**CDI Injection:**
-```java
-@Inject
-@Named("altSnapshotDeploymentRepository")
-private String altSnapshotDeploymentRepository;
 ```
 
 ### artifactSpyPluginArtifactId
