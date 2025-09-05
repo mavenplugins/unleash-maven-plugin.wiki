@@ -22,7 +22,7 @@ Project Requirements
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.3.0</version>
+          <version>3.3.1</version>
           <dependencies>
             <dependency>
               <groupId>io.github.mavenplugins</groupId>
