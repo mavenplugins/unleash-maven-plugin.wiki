@@ -1,7 +1,7 @@
 # unleash:perform
 
 ### Full Name
-`io.github.mavenplugins:unleash-maven-plugin:3.3.2:perform`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.3:perform`
 
 ### Description
 Performs a Maven release build from your current working copy. This release can be seen as an atomic operation that will be rolled back in case of an error. There is no need to call any other goals to prepare the project for the release or cleanup the project afterwards.
@@ -41,7 +41,7 @@ deployArtifacts
 # unleash:perform-tycho
 
 ### Full Name
-`io.github.mavenplugins:unleash-maven-plugin:3.3.0:perform-tycho`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.3:perform-tycho`
 
 ### Description
 Performs a Maven release build from your current working copy with special version updates using Eclipse Tycho features. This release can be seen as an atomic operation that will be rolled back in case of an error. There is no need to call any other goals to prepare the project for the release or cleanup the project afterwards.

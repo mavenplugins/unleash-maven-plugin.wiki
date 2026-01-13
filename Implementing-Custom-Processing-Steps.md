@@ -96,7 +96,7 @@ After implementing the step you will have to build a JAR and set it as a depende
         <plugin>
           <groupId>io.github.mavenplugins</groupId>
           <artifactId>unleash-maven-plugin</artifactId>
-          <version>3.3.2</version>
+          <version>3.3.3</version>
           <dependencies>
             <dependency>
               <groupId>org.example</groupId>

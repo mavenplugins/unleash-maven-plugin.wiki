@@ -1,7 +1,7 @@
 # unleash:nextSnapshotVersion
 
 ### Full Name
-`io.github.mavenplugins:unleash-maven-plugin:3.3.2:nextSnapshotVersion`
+`io.github.mavenplugins:unleash-maven-plugin:3.3.3:nextSnapshotVersion`
 
 ### Description
 Print the next development version calculated for this project by `MavenVersionUtil.calculateNextSnapshotVersion(String currentVersion, VersionUpgradeStrategy)`
